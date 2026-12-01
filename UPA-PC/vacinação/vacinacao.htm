@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacinação - SUS Inteligente</title>
+    <link rel="stylesheet" href="vacinacao.css">
+    <script src="vacinacao.js" defer></script>
+</head>
+<body>
+
+    <aside id="barra-lateral">
+
+        <div class="barra-topo">
+            <div id="logo">✚</div>
+            <div>
+                <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+                <p class="barra-subtitulo">Saúde conectada</p>
+            </div>
+        </div>
+
+        <div class="barra-divisor"></div>
+
+        <p class="barra-titulo">MENU PRINCIPAL</p>
+
+        <nav class="barra-menu" aria-label="Menu principal">
+
+            <a href="index.html" class="barra-botao">
+                <span class="barra-icone">⌂</span>
+                <span>Início</span>
+            </a>
+
+            <a href="saude.html" class="barra-botao ativo">
+                <span class="barra-icone">♡</span>
+                <span>Saúde</span>
+            </a>
+
+            <a href="perfil.html" class="barra-botao">
+                <span class="barra-icone">♙</span>
+                <span>Perfil</span>
+            </a>
+
+            <a href="conversa-ia.html" class="barra-botao botao-ia">
+                <span class="ia-icone">✦</span>
+                <span>
+                    <strong>Conversa com IA</strong>
+                    <small>Assistente inteligente</small>
+                </span>
+                <span class="ia-seta">›</span>
+            </a>
+
+        </nav>
+
+        <div class="barra-rodape">
+            <div class="rodape-status"></div>
+            <div>
+                <strong>Sistema ativo</strong>
+                <small>Assistente SUS Inteligente</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main>
+
+        <header class="cabecalho">
+            <div>
+                <p class="subtitulo">SUS INTELIGENTE / SAÚDE</p>
+                <h1>Central de Vacinação</h1>
+                <p>Acompanhe suas vacinas e organize seus próximos cuidados.</p>
+            </div>
+            <div class="icone-cabecalho">💉</div>
+        </header>
+
+        <section class="resumo-mes">
+            <div>
+                <span class="etiqueta">CALENDÁRIO ATUAL</span>
+                <h2 id="mes-atual">Novembro de 2026</h2>
+                <p>Confira as campanhas em destaque e as vacinas disponíveis no SUS.</p>
+            </div>
+            <div class="calendario-icone">📅</div>
+        </section>
+
+        <section class="secao">
+            <div class="titulo-secao">
+                <div>
+                    <h2>Vacinas em destaque neste mês</h2>
+                    <p>Campanhas e orientações de vacinação.</p>
+                </div>
+            </div>
+
+            <div id="lista-campanhas" class="grade-vacinas"></div>
+
+            <div class="aviso">
+                <strong>Importante:</strong>
+                as vacinas de rotina do SUS são oferecidas durante todo o ano.
+                A disponibilidade de cada dose deve ser confirmada na UBS.
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="titulo-secao">
+                <div>
+                    <h2>Minhas próximas vacinas</h2>
+                    <p>Informe sua data de nascimento para consultar orientações por faixa etária.</p>
+                </div>
+            </div>
+
+            <div class="painel">
+                <label for="data-nascimento">Data de nascimento</label>
+                <div class="linha-formulario">
+                    <input type="date" id="data-nascimento">
+                    <button type="button" id="botao-consultar">Consultar vacinas</button>
+                </div>
+
+                <div id="resultado-proximas" class="resultado-proximas">
+                    <p>Informe sua data de nascimento para visualizar as vacinas que devem ser conferidas na sua caderneta.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="titulo-secao">
+                <div>
+                    <h2>Solicitar agendamento</h2>
+                    <p>Escolha a vacina e uma data desejada para atendimento.</p>
+                </div>
+            </div>
+
+            <div class="painel">
+                <form id="form-agendamento">
+
+                    <div class="campo">
+                        <label for="nome-paciente">Nome completo</label>
+                        <input type="text" id="nome-paciente" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="vacina-agendamento">Vacina desejada</label>
+                        <select id="vacina-agendamento" required>
+                            <option value="">Selecione uma vacina</option>
+                            <option>HPV</option>
+                            <option>Covid-19</option>
+                            <option>Influenza (gripe)</option>
+                            <option>Hepatite B</option>
+                            <option>Febre amarela</option>
+                            <option>Tríplice viral</option>
+                            <option>Meningocócica ACWY</option>
+                            <option>Dengue</option>
+                            <option>Outra / Atualização da caderneta</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="data-agendamento">Data desejada</label>
+                        <input type="date" id="data-agendamento" required>
+                    </div>
+
+                    
+                    <div class="campo">
+                        <label for="unidade-saude">UBS mais próxima de você</label>
+
+                        <input
+                            type="text"
+                            id="unidade-saude"
+                            placeholder="Buscando unidade de saúde..."
+                            required
+                        >
+
+                        <small id="status-ubs">
+                            Solicitando localização...
+                        </small>
+
+                        <button type="button" id="botao-buscar-ubs">
+                            📍 Buscar unidade mais próxima
+                        </button>
+                    </div>
+
+                    <button type="submit" class="botao-agendar">Solicitar agendamento</button>
+
+                    <p id="mensagem-agendamento"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="titulo-secao">
+                <div>
+                    <h2>Meu agendamento</h2>
+                    <p>Solicitações registradas neste navegador.</p>
+                </div>
+            </div>
+
+            <div id="lista-agendamentos" class="lista-agendamentos">
+                <p>Nenhuma solicitação registrada.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>As orientações desta página são informativas. A equipe de vacinação da UBS deve confirmar as doses indicadas e o agendamento.</p>
+            <a href="https://www.gov.br/saude/pt-br/vacinacao" target="_blank" rel="noopener noreferrer">
+                Consultar calendário oficial do Ministério da Saúde
+            </a>
+        </footer>
+
+    </main>
+
+</body>
+</html>

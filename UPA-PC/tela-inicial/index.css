@@ -13,77 +13,141 @@ body {
     color: #071936;
 }
 
-/* =================================
-   BARRA LATERAL - MANTIDA ORIGINAL
-================================= */
+/* ==========================================================
+   BARRA LATERAL - SUS INTELIGENTE
+========================================================== */
 
-aside {
+#barra-lateral {
     position: fixed;
     top: 0;
     left: 0;
-    width: 230px;
+    width: 250px;
     height: 100vh;
-    background: linear-gradient(to bottom, #071936, #0056D2, #000000);
+    padding: 28px 20px;
+    background: linear-gradient(180deg, #071936 0%, #0a2854 100%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 18px rgba(7, 25, 54, 0.10);
 }
 
-#button-barra-1{
-    position: fixed;
-    top: 100px;
-    background-color: black;
+.barra-topo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 8px;
+    margin-bottom: 28px;
     color: white;
-    padding: 10px;
-    width: 180px;
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0056D2;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#barra-h2 {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+#barra-h2 span {
+    color: #70aaff;
+}
+
+.barra-subtitulo {
+    color: #a9bad3;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.barra-divisor {
+    height: 1px;
+    background: rgba(255,255,255,0.13);
+    margin-bottom: 28px;
+}
+
+.barra-titulo {
+    color: #8298b8;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    padding: 0 10px;
+    margin-bottom: 12px;
+}
+
+.barra-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.barra-botao {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 13px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #c6d3e6;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
     cursor: pointer;
+    transition: 0.2s;
 }
 
-#button-barra-2{
-    position: fixed;
-    top: 150px;
-    background-color: black;
-    color: white;
-    padding: 10px;
-    width: 180px;
-    cursor: pointer;
-}
-
-#button-barra-3{
-    position: fixed;
-    top: 200px;
-    background-color: black;
-    color: white;
-    padding: 10px;
-    width: 180px;
-    cursor: pointer;
-}
-
-#button-barra-4{
-    position: fixed;
-    top: 250px;
-    background-color: black;
-    color: white;
-    padding: 10px;
-    width: 180px;
-    cursor: pointer;
-}
-
-#button-barra-1:hover,
-#button-barra-2:hover,
-#button-barra-3:hover,
-#button-barra-4:hover {
-    background-color: white;
-    color: black;
-}
-
-#barra-h2{
-    position: fixed;
-    left: 105px;
+.barra-botao:hover {
+    background: rgba(255,255,255,0.09);
     color: white;
 }
 
-#logo{
-    position: fixed;
-    left: 8px;
+.barra-botao.ativo {
+    background: rgba(61, 132, 231, 0.22);
+    border-color: rgba(112, 170, 255, 0.2);
     color: white;
+}
+
+.barra-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    font-size: 20px;
+}
+
+.barra-titulo-ia {
+    margin-top: 38px;
+}
+.barra-menu a {
+    text-decoration: none;
+}
+
+.barra-menu a:visited {
+    color: #c3d3e5;
+}
+
+.barra-menu a.ativo {
+    color: #ffffff;
+}
+
+.barra-menu a.botao-ia {
+    color: #ffffff;
+}
+
+.barra-menu a:hover {
+    color: #ffffff;
 }
 
 /* =================================
