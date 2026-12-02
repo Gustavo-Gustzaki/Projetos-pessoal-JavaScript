@@ -1,155 +1,240 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Medicamentos - SUS Inteligente</title>
+
     <link rel="stylesheet" href="medicamentos.css">
     <script src="medicamentos.js" defer></script>
 </head>
+
 <body>
 
     <aside id="barra-lateral">
 
-        <div class="barra-topo">
-            <div id="logo">✚</div>
-            <div>
-                <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
-                <p class="barra-subtitulo">Saúde conectada</p>
-            </div>
+    <div class="barra-topo">
+        <div id="logo">✚</div>
+
+        <div>
+            <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+            <p class="barra-subtitulo">Saúde conectada</p>
+        </div>
+    </div>
+
+    <div class="barra-divisor"></div>
+
+    <p class="barra-titulo">MENU PRINCIPAL</p>
+
+    <nav class="barra-menu" aria-label="Menu principal">
+
+        <a href="../tela-inicial/index.html" class="barra-botao ativo">
+            <span class="barra-icone">🏠</span>
+            <span>Início</span>
+        </a>
+
+        <a href="../agendar-consultas/Agendar-Consultas.html" class="barra-botao">
+            <span class="barra-icone">📝</span>
+            <span>Agendar Consultas</span>
+        </a>
+
+        <a href="../Pronto-Socorro/Pronto-Socorro.html" class="barra-botao">
+            <span class="barra-icone">🆘</span>
+            <span>Pronto-Socorro</span>
+        </a>
+         <a href="../vacinação/vacinacao.htm" class="barra-botao">
+            <span class="barra-icone">💉</span>
+            <span>Vacinação</span>
+        </a>
+        <a href="../medicamentos/medicamentos.htm" class="barra-botao">
+            <span class="barra-icone">💊</span>
+            <span>Medicamento</span>
+        </a>
+        <a href="../proximos-compromissos/proximos-compromissos.html" class="barra-botao">
+            <span class="barra-icone">🗓️</span>
+            <span>proximos compromissos</span>
+        </a>
+
+        <a href="../Conversa-com-IA/conversa-IA.htm" class="barra-botao botao-ia">
+            <span class="ia-icone">✦</span>
+
+            <span>
+                <strong>Conversa com IA</strong>
+                <small>Assistente inteligente</small>
+            </span>
+
+            <span class="ia-seta">›</span>
+        </a>
+
+    </nav>
+
+    <div class="barra-rodape">
+
+        <div class="rodape-status"></div>
+
+        <div>
+            <strong>Sistema ativo</strong>
+            <small>Assistente SUS Inteligente</small>
         </div>
 
-        <div class="barra-divisor"></div>
+    </div>
 
-        <p class="barra-titulo">MENU PRINCIPAL</p>
-
-        <nav class="barra-menu" aria-label="Menu principal">
-
-            <a href="index.html" class="barra-botao">
-                <span class="barra-icone">⌂</span>
-                <span>Início</span>
-            </a>
-
-            <a href="saude.html" class="barra-botao ativo">
-                <span class="barra-icone">♡</span>
-                <span>Saúde</span>
-            </a>
-
-            <a href="perfil.html" class="barra-botao">
-                <span class="barra-icone">♙</span>
-                <span>Perfil</span>
-            </a>
-
-            <a href="conversa-ia.html" class="barra-botao botao-ia">
-                <span class="ia-icone">✦</span>
-                <span>
-                    <strong>Conversa com IA</strong>
-                    <small>Assistente inteligente</small>
-                </span>
-                <span class="ia-seta">›</span>
-            </a>
-
-        </nav>
-
-        <div class="barra-rodape">
-            <div class="rodape-status"></div>
-            <div>
-                <strong>Sistema ativo</strong>
-                <small>Assistente SUS Inteligente</small>
-            </div>
-        </div>
-
-    </aside>
+</aside>
 
     <main>
 
+        <!-- CABEÇALHO -->
+
         <header class="cabecalho">
+
             <div>
                 <p class="subtitulo">SUS INTELIGENTE / SAÚDE</p>
+
                 <h1>Central de Medicamentos</h1>
-                <p>Consulte medicamentos e organize suas solicitações de retirada.</p>
+
+                <p>
+                    Consulte medicamentos e organize suas solicitações de retirada.
+                </p>
             </div>
+
             <div class="icone-cabecalho">💊</div>
+
         </header>
 
+        <!-- RESUMO -->
+
         <section class="resumo">
+
             <div>
                 <span class="etiqueta">ASSISTÊNCIA FARMACÊUTICA</span>
+
                 <h2>Medicamentos gratuitos pelo SUS</h2>
-                <p>Encontre informações sobre medicamentos fornecidos pela rede pública de saúde.</p>
+
+                <p>
+                    Encontre informações sobre medicamentos fornecidos pela rede pública de saúde.
+                </p>
             </div>
+
             <div class="resumo-icone">✚</div>
+
         </section>
+
+        <!-- CONSULTAR MEDICAMENTOS -->
 
         <section class="secao">
 
             <div class="titulo-secao">
+
                 <div>
                     <h2>Consultar medicamentos</h2>
-                    <p>Escolha uma categoria para receber sugestões.</p>
+
+                    <p>
+                        Escolha uma categoria para receber sugestões.
+                    </p>
                 </div>
+
             </div>
 
             <div class="painel">
 
                 <div class="campo">
-                    <label for="categoria-medicamento">Categoria do medicamento</label>
+
+                    <label for="categoria-medicamento">
+                        Categoria do medicamento
+                    </label>
 
                     <select id="categoria-medicamento">
+
                         <option value="">Selecione uma categoria</option>
+
                         <option value="dor">Dor e febre</option>
+
                         <option value="pressao">Pressão arterial</option>
+
                         <option value="diabetes">Diabetes</option>
+
                         <option value="respiratorio">Saúde respiratória</option>
+
                         <option value="infeccoes">Infecções</option>
+
                         <option value="saude-mental">Saúde mental</option>
+
                     </select>
+
                 </div>
 
                 <div id="resposta-ia" class="aviso">
+
                     <strong>Assistente SUS:</strong>
+
                     Escolha uma categoria para visualizar exemplos de medicamentos relacionados.
+
                 </div>
 
                 <div id="lista-medicamentos" class="grade-medicamentos"></div>
 
                 <div class="aviso">
+
                     <strong>Importante:</strong>
-                    as sugestões são informativas. A disponibilidade depende da lista oficial,
+
+                    As sugestões são informativas. A disponibilidade depende da lista oficial,
                     dos critérios de fornecimento e do estoque da unidade. Alguns medicamentos
                     exigem receita médica.
+
                 </div>
 
             </div>
 
         </section>
 
+        <!-- SOLICITAR MEDICAMENTO -->
+
         <section class="secao">
 
             <div class="titulo-secao">
+
                 <div>
                     <h2>Solicitar medicamento</h2>
-                    <p>Digite o medicamento desejado ou escolha uma das sugestões.</p>
+
+                    <p>
+                        Digite o medicamento desejado ou escolha uma das sugestões.
+                    </p>
                 </div>
+
             </div>
 
             <div class="painel">
 
                 <form id="form-medicamento">
 
+                    <!-- NOME -->
+
                     <div class="campo">
-                        <label for="nome-paciente">Nome completo</label>
+
+                        <label for="nome-paciente">
+                            Nome completo
+                        </label>
+
                         <input
                             type="text"
                             id="nome-paciente"
                             placeholder="Digite seu nome completo"
                             required
                         >
+
                     </div>
 
+                    <!-- MEDICAMENTO -->
+
                     <div class="campo">
-                        <label for="medicamento-escolhido">Medicamento desejado</label>
+
+                        <label for="medicamento-escolhido">
+                            Medicamento desejado
+                        </label>
+
                         <input
                             type="text"
                             id="medicamento-escolhido"
@@ -159,10 +244,17 @@
                         >
 
                         <datalist id="sugestoes-medicamentos"></datalist>
+
                     </div>
 
+                    <!-- QUANTIDADE -->
+
                     <div class="campo">
-                        <label for="quantidade-medicamento">Quantidade de embalagens solicitadas</label>
+
+                        <label for="quantidade-medicamento">
+                            Quantidade de embalagens solicitadas
+                        </label>
+
                         <input
                             type="number"
                             id="quantidade-medicamento"
@@ -171,10 +263,32 @@
                             value="1"
                             required
                         >
+
                     </div>
 
+                    <!-- DATA DA RETIRADA -->
+
                     <div class="campo">
-                        <label for="unidade-retirada">Unidade de saúde ou farmácia</label>
+
+                        <label for="data-retirada">
+                            Data desejada para retirada
+                        </label>
+
+                        <input
+                            type="date"
+                            id="data-retirada"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- UNIDADE -->
+
+                    <div class="campo">
+
+                        <label for="unidade-retirada">
+                            Unidade de saúde ou farmácia
+                        </label>
 
                         <input
                             type="text"
@@ -183,31 +297,60 @@
                             required
                         >
 
-                        <button type="button" id="botao-buscar-unidade" class="botao-solicitar">
+                        <button
+                            type="button"
+                            id="botao-buscar-unidade"
+                            class="botao-solicitar"
+                        >
                             📍 Encontrar unidade mais próxima
                         </button>
 
                         <p id="status-localizacao"></p>
 
-                        <div id="lista-unidades" class="lista-solicitacoes"></div>
+                        <div
+                            id="lista-unidades"
+                            class="lista-solicitacoes"
+                        ></div>
+
                     </div>
 
+                    <!-- OBSERVAÇÕES -->
+
                     <div class="campo">
-                        <label for="observacao-medicamento">Observações (opcional)</label>
+
+                        <label for="observacao-medicamento">
+                            Observações (opcional)
+                        </label>
 
                         <textarea
                             id="observacao-medicamento"
                             rows="3"
                             placeholder="Informações adicionais..."
                         ></textarea>
+
                     </div>
 
+                    <!-- RECEITA -->
+
                     <label class="check-documento">
-                        <input type="checkbox" id="confirmacao-receita">
-                        <span>Tenho receita médica válida, quando exigida para este medicamento.</span>
+
+                        <input
+                            type="checkbox"
+                            id="confirmacao-receita"
+                        >
+
+                        <span>
+                            Tenho receita médica válida, quando exigida para este medicamento.
+                        </span>
+
                     </label>
 
-                    <button type="submit" class="botao-solicitar">
+                    <!-- BOTÃO -->
+
+                    <button
+                        type="submit"
+                        class="botao-solicitar"
+                    >
                         Registrar solicitação
                     </button>
 
@@ -219,36 +362,55 @@
 
         </section>
 
+        <!-- MINHAS SOLICITAÇÕES -->
+
         <section class="secao">
 
             <div class="titulo-secao">
+
                 <div>
                     <h2>Minhas solicitações</h2>
-                    <p>Acompanhe os registros feitos neste navegador.</p>
+
+                    <p>
+                        Acompanhe os registros feitos neste navegador.
+                    </p>
                 </div>
+
             </div>
 
-            <div id="lista-solicitacoes" class="lista-solicitacoes">
+            <div
+                id="lista-solicitacoes"
+                class="lista-solicitacoes"
+            >
+
                 <p>Nenhuma solicitação registrada.</p>
+
             </div>
 
         </section>
 
+        <!-- RODAPÉ -->
+
         <footer>
+
             <p>
                 Esta página é demonstrativa e não realiza reservas reais.
                 Confirme a disponibilidade, os documentos necessários e os critérios
                 de retirada diretamente com a unidade de saúde.
             </p>
 
-            <a href="https://www.gov.br/saude/pt-br/composicao/sectics/daf"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+                href="https://www.gov.br/saude/pt-br/composicao/sectics/daf"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 Consultar informações oficiais sobre assistência farmacêutica
             </a>
+
         </footer>
 
     </main>
 
 </body>
+
 </html>

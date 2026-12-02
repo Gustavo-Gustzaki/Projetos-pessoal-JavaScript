@@ -150,6 +150,171 @@ body {
     color: #ffffff;
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --azul-escuro: #071936;
+    --azul: #1261a0;
+    --azul-claro: #eaf4fc;
+    --fundo: #f4f7fb;
+    --branco: #ffffff;
+    --texto: #26364a;
+    --cinza: #718096;
+    --borda: #e1e8f0;
+    --verde: #16865b;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+/* ==========================================================
+   BOTÃO CONSULTAR IA
+========================================================== */
+
+.botao-ia {
+    margin-top: 12px;
+    background: linear-gradient(110deg, #0865dc, #3288f5);
+    color: white !important;
+    border: none;
+    box-shadow: 0 5px 16px rgba(0, 86, 210, 0.25);
+}
+
+.botao-ia:hover {
+    background: linear-gradient(110deg, #0756bd, #2677df);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 86, 210, 0.35);
+}
+
+.ia-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.18);
+    font-size: 19px;
+}
+
+.botao-ia strong,
+.botao-ia small {
+    display: block;
+}
+
+.botao-ia strong {
+    font-size: 13px;
+}
+
+.botao-ia small {
+    margin-top: 3px;
+    font-size: 10px;
+    font-weight: normal;
+    color: #d6e7ff;
+}
+
+.ia-seta {
+    margin-left: auto;
+    font-size: 23px;
+    color: #d6e7ff;
+}
+
+/* RODAPÉ */
+
+.barra-rodape {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: auto;
+    padding: 15px 10px;
+    border-top: 1px solid rgba(255,255,255,0.13);
+}
+
+.rodape-status {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #20cf78;
+    box-shadow: 0 0 9px rgba(32,207,120,0.6);
+}
+
+.barra-rodape strong,
+.barra-rodape small {
+    display: block;
+}
+
+.barra-rodape strong {
+    color: #e5edfa;
+    font-size: 12px;
+}
+
+.barra-rodape small {
+    color: #8fa5c4;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* ==========================================================
+   BOTÃO CONSULTAR IA
+========================================================== */
+
+.botao-ia {
+    margin-top: 12px;
+    background: linear-gradient(110deg, #0865dc, #3288f5);
+    color: white !important;
+    border: none;
+    box-shadow: 0 5px 16px rgba(0, 86, 210, 0.25);
+}
+
+.botao-ia:hover {
+    background: linear-gradient(110deg, #0756bd, #2677df);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 86, 210, 0.35);
+}
+
+.ia-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.18);
+    font-size: 19px;
+}
+
+.botao-ia strong,
+.botao-ia small {
+    display: block;
+}
+
+.botao-ia strong {
+    font-size: 13px;
+}
+
+.botao-ia small {
+    margin-top: 3px;
+    font-size: 10px;
+    font-weight: normal;
+    color: #d6e7ff;
+}
+
+.ia-seta {
+    margin-left: auto;
+    font-size: 23px;
+    color: #d6e7ff;
+}
 /* =================================
    CABEÇALHO
 ================================= */
@@ -326,36 +491,68 @@ main {
 
 /* CARDS */
 
+
+#servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 .card-servico {
     position: relative;
-    min-height: 165px;
-    background-color: white;
-    border: 1px solid #e2e8f0;
+    width: 100%;
+    min-width: 0;
+    min-height: 175px;
+    box-sizing: border-box;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
     border-radius: 12px;
+
     padding: 20px;
+
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: flex-start;
+
     text-align: left;
+    font-family: inherit;
+
     cursor: pointer;
-    transition: 0.25s;
-    box-shadow: 0 3px 10px rgba(7,25,54,0.04);
+
+    transition: transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+
+    box-shadow: 0 3px 10px rgba(7, 25, 54, 0.04);
 }
 
 .card-servico:hover {
     transform: translateY(-5px);
     border-color: #0056D2;
-    box-shadow: 0 8px 20px rgba(0,86,210,0.12);
+    box-shadow: 0 8px 20px rgba(0, 86, 210, 0.12);
+}
+
+.card-servico:focus-visible {
+    outline: 3px solid rgba(0, 86, 210, 0.3);
+    outline-offset: 3px;
 }
 
 .card-icone {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 43px;
     height: 43px;
+    flex-shrink: 0;
+
     border-radius: 10px;
-    background-color: #eaf2ff;
+    background-color: #EAF2FF;
+
     font-size: 22px;
     margin-bottom: 15px;
 }
@@ -363,11 +560,14 @@ main {
 .card-servico strong {
     color: #071936;
     font-size: 14px;
+    font-weight: 700;
+
     margin-bottom: 7px;
+    line-height: 1.4;
 }
 
 .card-servico small {
-    color: #8490a1;
+    color: #8490A1;
     font-size: 11px;
     line-height: 1.5;
 }
@@ -376,14 +576,38 @@ main {
     position: absolute;
     right: 17px;
     top: 20px;
+
     color: #0056D2;
     font-size: 19px;
-    transition: 0.2s;
+
+    transition: transform 0.2s ease;
 }
 
 .card-servico:hover .card-seta {
     transform: translateX(4px);
 }
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+    #servicos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 550px) {
+    #servicos-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .card-servico {
+        min-height: 150px;
+    }
+}
+
 
 /* =================================
    PAINEL DE INTELIGÊNCIA ARTIFICIAL

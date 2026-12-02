@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SUS Inteligente - Pronto-socorro</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+
+    <link rel="stylesheet" href="pronto-socoroo.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+</head>
+
+<body>
+
+    
+<aside id="barra-lateral">
+
+    <div class="barra-topo">
+        <div id="logo">✚</div>
+
+        <div>
+            <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+            <p class="barra-subtitulo">Saúde conectada</p>
+        </div>
+    </div>
+
+    <div class="barra-divisor"></div>
+
+    <p class="barra-titulo">MENU PRINCIPAL</p>
+
+    <nav class="barra-menu" aria-label="Menu principal">
+
+        <a href="../tela-inicial/index.html" class="barra-botao ativo">
+            <span class="barra-icone">🏠</span>
+            <span>Início</span>
+        </a>
+
+        <a href="../agendar-consultas/Agendar-Consultas.html" class="barra-botao">
+            <span class="barra-icone">📝</span>
+            <span>Agendar Consultas</span>
+        </a>
+
+        <a href="../Pronto-Socorro/Pronto-Socorro.html" class="barra-botao">
+            <span class="barra-icone">🆘</span>
+            <span>Pronto-Socorro</span>
+        </a>
+         <a href="../vacinação/vacinacao.htm" class="barra-botao">
+            <span class="barra-icone">💉</span>
+            <span>Vacinação</span>
+        </a>
+        <a href="../medicamentos/medicamentos.htm" class="barra-botao">
+            <span class="barra-icone">💊</span>
+            <span>Medicamento</span>
+        </a>
+        <a href="../proximos-compromissos/proximos-compromissos.html" class="barra-botao">
+            <span class="barra-icone">🗓️</span>
+            <span>proximos compromissos</span>
+        </a>
+
+        <a href="../Conversa-com-IA/conversa-IA.htm" class="barra-botao botao-ia">
+            <span class="ia-icone">✦</span>
+
+            <span>
+                <strong>Conversa com IA</strong>
+                <small>Assistente inteligente</small>
+            </span>
+
+            <span class="ia-seta">›</span>
+        </a>
+
+    </nav>
+
+    <div class="barra-rodape">
+
+        <div class="rodape-status"></div>
+
+        <div>
+            <strong>Sistema ativo</strong>
+            <small>Assistente SUS Inteligente</small>
+        </div>
+
+    </div>
+
+</aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- CABEÇALHO -->
+        <header id="cabecalho">
+
+            <div id="cabecalho-texto">
+
+                <span class="substitui">ATENDIMENTO COM IA</span>
+
+                <h1 id="titulo-pronto-socorro">Pronto-socorro</h1>
+
+                <p>Preencha as informações do paciente para iniciar a avaliação.</p>
+
+            </div>
+
+            <div id="status-atendimento">
+                <span class="status-ponto"></span>
+                <span id="texto-status">Sistema de triagem ativo</span>
+            </div>
+
+        </header>
+
+        <form id="form-triagem" novalidate>
+
+            <!-- PRIORIDADE E DADOS DO PACIENTE -->
+            <section id="campo-prioridade" aria-label="Prioridade e dados do paciente">
+
+                <div id="titulo-prioridades">
+
+                    <label id="label-prioridades">Qual a prioridade?</label>
+
+                    <div id="section-prioridade" role="radiogroup" aria-labelledby="label-prioridades">
+
+                        <label class="opcao-prioridade">
+                            <input type="radio" name="prioridade" value="nao-urgente">
+                            <span>Não Urgente</span>
+                            <span class="cor-prioridade cor-azul"></span>
+                        </label>
+
+                        <label class="opcao-prioridade">
+                            <input type="radio" name="prioridade" value="pouco-urgente">
+                            <span>Pouco Urgente</span>
+                            <span class="cor-prioridade cor-verde"></span>
+                        </label>
+
+                        <label class="opcao-prioridade">
+                            <input type="radio" name="prioridade" value="urgente">
+                            <span>Urgente</span>
+                            <span class="cor-prioridade cor-amarela"></span>
+                        </label>
+
+                        <label class="opcao-prioridade">
+                            <input type="radio" name="prioridade" value="muito-urgente">
+                            <span>Muito Urgente</span>
+                            <span class="cor-prioridade cor-laranja"></span>
+                        </label>
+
+                        <label class="opcao-prioridade">
+                            <input type="radio" name="prioridade" value="emergencia">
+                            <span>Emergência</span>
+                            <span class="cor-prioridade cor-vermelha"></span>
+                        </label>
+
+                    </div>
+
+                    <p id="nota-prioridade" class="nota" aria-live="polite"></p>
+
+                </div>
+
+                <div id="campo-paciente">
+
+                    <label for="nome-paciente">Paciente:</label>
+
+                    <input id="nome-paciente" type="text"
+                        placeholder="Nome completo do paciente"
+                        autocomplete="off">
+
+                </div>
+
+                <div id="campo-idade">
+
+                    <label for="input-idade">Idade:</label>
+
+                    <input id="input-idade" type="number"
+                        min="0" max="120"
+                        placeholder="Idade">
+
+                </div>
+
+            </section>
+
+            <!-- DESCRIÇÃO DO OCORRIDO -->
+            <section id="section-problema" class="painel-formulario">
+
+                <div id="problema">
+
+                    <label for="problema-ocorrido">Descreva o ocorrido:</label>
+
+                    <textarea id="problema-ocorrido" rows="4"
+                        placeholder="Descreva o que aconteceu, o que está sentindo e outras informações importantes..."></textarea>
+
+                </div>
+
+                <div class="linha-campos">
+
+                    <div>
+
+                        <label for="inicio-sintomas">Quando começou?</label>
+
+                        <select id="inicio-sintomas">
+
+                            <option value="">Não informado</option>
+                            <option value="minutos">Há menos de 1 hora</option>
+                            <option value="horas">Entre 1 e 24 horas</option>
+                            <option value="dias">Há alguns dias</option>
+                            <option value="semanas">Há semanas ou mais</option>
+
+                        </select>
+
+                    </div>
+
+                    <div>
+
+                        <label for="intensidade-dor">
+                            Intensidade da dor:
+                            <output id="valor-dor" for="intensidade-dor">0</output>/10
+                        </label>
+
+                        <input id="intensidade-dor" type="range"
+                            min="0" max="10" value="0" step="1">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SINTOMAS E CONDIÇÕES -->
+            <section id="section-sintomas" class="painel-formulario">
+
+                <fieldset class="grupo-chips">
+
+                    <legend>
+                        Sintomas presentes
+                        <span class="opcional">(marque os que se aplicam)</span>
+                    </legend>
+
+                    <div class="chips">
+
+                        <label class="chip"><input type="checkbox" name="sintoma" value="dor-peito"><span>Dor no peito</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="falta-ar"><span>Falta de ar</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="febre"><span>Febre</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="tosse"><span>Tosse</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="vomito"><span>Vômito ou enjoo</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="diarreia"><span>Diarreia</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="dor-abdominal"><span>Dor abdominal</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="dor-cabeca"><span>Dor de cabeça</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="tontura"><span>Tontura</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="desmaio"><span>Desmaio</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="palpitacao"><span>Palpitação</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="sudorese"><span>Suor frio</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="dor-corpo"><span>Dor no corpo</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="trauma"><span>Queda, pancada ou ferimento</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="sangramento"><span>Sangramento</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="convulsao"><span>Convulsão</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="confusao"><span>Confusão ou muita sonolência</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="avc"><span>Rosto torto, fala alterada ou fraqueza de um lado</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="rigidez-nuca"><span>Rigidez na nuca</span></label>
+                        <label class="chip"><input type="checkbox" name="sintoma" value="alergia"><span>Reação alérgica</span></label>
+
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="grupo-chips">
+
+                    <legend>
+                        Condições prévias
+                        <span class="opcional">(opcional)</span>
+                    </legend>
+
+                    <div class="chips">
+
+                        <label class="chip chip-condicao"><input type="checkbox" name="condicao" value="diabetes"><span>Diabetes</span></label>
+                        <label class="chip chip-condicao"><input type="checkbox" name="condicao" value="hipertensao"><span>Hipertensão</span></label>
+                        <label class="chip chip-condicao"><input type="checkbox" name="condicao" value="cardiopatia"><span>Doença do coração</span></label>
+                        <label class="chip chip-condicao"><input type="checkbox" name="condicao" value="respiratoria"><span>Asma ou DPOC</span></label>
+                        <label class="chip chip-condicao"><input type="checkbox" name="condicao" value="gestante"><span>Gestante</span></label>
+                        <label class="chip chip-condicao"><input type="checkbox" name="condicao" value="imunossuprimido"><span>Imunossupressão ou câncer</span></label>
+                        <label class="chip chip-condicao"><input type="checkbox" name="condicao" value="anticoagulante"><span>Usa anticoagulante</span></label>
+
+                    </div>
+
+                </fieldset>
+
+            </section>
+
+            <!-- SINAIS VITAIS INFORMADOS -->
+            <section id="section-aferidos" class="painel-formulario">
+
+                <fieldset class="grupo-chips">
+
+                    <legend>
+                        Sinais vitais já aferidos
+                        <span class="opcional">(opcional, se houver aparelho)</span>
+                    </legend>
+
+                    <div class="grade-vitais">
+
+                        <div>
+                            <label for="input-pa">Pressão (mmHg)</label>
+                            <input id="input-pa" type="text" inputmode="numeric"
+                                placeholder="120/80" autocomplete="off">
+                        </div>
+
+                        <div>
+                            <label for="input-fc">Freq. cardíaca (bpm)</label>
+                            <input id="input-fc" type="text" inputmode="numeric"
+                                placeholder="80" autocomplete="off">
+                        </div>
+
+                        <div>
+                            <label for="input-sat">Saturação (%)</label>
+                            <input id="input-sat" type="text" inputmode="numeric"
+                                placeholder="98" autocomplete="off">
+                        </div>
+
+                        <div>
+                            <label for="input-temp">Temperatura (°C)</label>
+                            <input id="input-temp" type="text" inputmode="decimal"
+                                placeholder="36,5" autocomplete="off">
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+            </section>
+
+            <!-- LOCALIZAÇÃO -->
+            <section id="section-localizacao" class="painel-formulario">
+
+                <div id="campo-localizacao">
+
+                    <label for="digitar-localizacao">Localização do paciente:</label>
+
+                    <textarea id="digitar-localizacao" rows="2"
+                        placeholder="Sua localização aparecerá aqui..."
+                        readonly></textarea>
+
+                    <div class="linha-localizacao">
+
+                        <button type="button" id="botao-localizacao" class="btn-localizacao">
+
+                            <span class="spinner" aria-hidden="true"></span>
+
+                            <span id="botao-localizacao-texto">
+                                📍 Usar minha localização
+                            </span>
+
+                        </button>
+
+                        <span id="status-localizacao" class="status-localizacao"
+                            role="status" aria-live="polite"></span>
+
+                    </div>
+
+                    <div id="resultado-upa" class="resultado-upa" hidden>
+
+                        <h3>🏥 UPA mais próxima</h3>
+
+                        <div class="upa-informacoes">
+
+                            <strong id="nome-upa"></strong>
+
+                            <p id="endereco-upa"></p>
+
+                            <span id="distancia-upa"></span>
+
+                        </div>
+
+                    </div>
+
+                    <p class="nota-privacidade">
+                        Sua localização será utilizada para identificar a UPA mais próxima.
+                        O navegador solicitará sua autorização. As coordenadas serão
+                        consultadas em serviços de localização.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- AÇÕES -->
+            <div class="acoes">
+
+                <button type="submit" id="botao-analisar" class="btn-primario">
+
+                    <span class="spinner" aria-hidden="true"></span>
+
+                    <span id="botao-analisar-texto">
+                        ✦ Analisar com IA
+                    </span>
+
+                </button>
+
+                <button type="button" id="botao-limpar" class="btn-secundario">
+                    Limpar
+                </button>
+
+                <p id="mensagem-form" class="mensagem" role="alert" hidden></p>
+
+            </div>
+
+        </form>
+
+        <!-- SINAIS VITAIS E SCORE -->
+        <section id="section-sinais-vitais" aria-live="polite">
+
+            <div class="titulo-secao">
+
+                <div>
+
+                    <span class="substitui">MONITORAMENTO DO PACIENTE</span>
+
+                    <h2>Sinais vitais atuais</h2>
+
+                    <p>Acompanhamento dos indicadores de saúde</p>
+
+                </div>
+
+                <span class="indicador-atual">
+                    <span class="status-ponto"></span>
+                    Análise por IA
+                </span>
+
+            </div>
+
+            <div id="painel-sinais-vitais">
+
+                <div class="card-sinal">
+
+                    <div class="sinal-topo">
+                        <span>Pressão arterial</span>
+                        <span class="icone-sinal" aria-hidden="true">♥</span>
+                    </div>
+
+                    <div id="valor-pressao" class="sinal-valor"></div>
+                    <div id="status-pressao"></div>
+                    <span id="origem-pressao" class="badge-origem"></span>
+
+                </div>
+
+                <div class="card-sinal">
+
+                    <div class="sinal-topo">
+                        <span>Frequência cardíaca</span>
+                        <span class="icone-sinal" aria-hidden="true">♡</span>
+                    </div>
+
+                    <div id="valor-frequencia" class="sinal-valor"></div>
+                    <div id="status-frequencia"></div>
+                    <span id="origem-frequencia" class="badge-origem"></span>
+
+                </div>
+
+                <div class="card-sinal">
+
+                    <div class="sinal-topo">
+                        <span>Saturação de oxigênio</span>
+                        <span class="icone-sinal" aria-hidden="true">◉</span>
+                    </div>
+
+                    <div id="valor-saturacao" class="sinal-valor"></div>
+                    <div id="status-saturacao"></div>
+                    <span id="origem-saturacao" class="badge-origem"></span>
+
+                </div>
+
+                <div class="card-sinal">
+
+                    <div class="sinal-topo">
+                        <span>Temperatura</span>
+                        <span class="icone-sinal" aria-hidden="true">♨</span>
+                    </div>
+
+                    <div id="valor-temperatura" class="sinal-valor"></div>
+                    <div id="status-temperatura"></div>
+                    <span id="origem-temperatura" class="badge-origem"></span>
+
+                </div>
+
+            </div>
+
+            <div id="score-risco">
+
+                <div>
+
+                    <span class="substitui">ANÁLISE DA INTELIGÊNCIA ARTIFICIAL</span>
+
+                    <h3>Score de risco do paciente</h3>
+
+                    <p id="descricao-risco"></p>
+
+                </div>
+
+                <div id="resultado-risco"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ALERTAS, HIPÓTESES E PROTOCOLO -->
+        <section id="section-alertas" aria-live="polite">
+
+            <div class="titulo-secao">
+
+                <div>
+
+                    <span class="substitui">ANÁLISE INTELIGENTE</span>
+
+                    <h2>Alertas críticos da IA</h2>
+
+                    <p>Informações identificadas pela inteligência artificial</p>
+
+                </div>
+
+                <span class="alerta-icone" aria-hidden="true">⚠</span>
+
+            </div>
+
+            <div id="lista-alertas"></div>
+
+            <div class="bloco-hipoteses">
+
+                <h3 class="subtitulo">Possíveis causas e riscos</h3>
+
+                <p class="subtitulo-nota">
+                    Hipóteses para orientar a avaliação. Não são diagnóstico.
+                </p>
+
+                <div id="lista-hipoteses"></div>
+
+            </div>
+
+            <div id="protocolo-ia">
+
+                <div class="protocolo-lampada" aria-hidden="true">✦</div>
+
+                <div>
+
+                    <span class="substitui">SUGESTÃO DA INTELIGÊNCIA ARTIFICIAL</span>
+
+                    <h3>Protocolo sugerido</h3>
+
+                    <div id="sugestao-protocolo"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- AVISO LEGAL -->
+        <p class="aviso-legal">
+
+            Ferramenta de apoio à triagem, inspirada no Protocolo de Manchester.
+            Não substitui a avaliação de um profissional de saúde nem os aparelhos
+            de medição. Projeto de demonstração: use apenas dados fictícios.
+            Em caso de emergência, ligue 192 (SAMU).
+
+        </p>
+
+    </main>
+
+    <script src="pronto-socorro.js"></script>
+
+</body>
+</html>

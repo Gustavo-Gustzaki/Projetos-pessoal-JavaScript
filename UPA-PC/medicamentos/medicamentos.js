@@ -3,64 +3,43 @@ const categoriasMedicamentos = {
     dor: {
         nome: "Dor e febre",
         descricao: "Exemplos de medicamentos utilizados no tratamento de dor e febre:",
-        medicamentos: [
-            "Paracetamol",
-            "Dipirona",
-            "Ibuprofeno"
-        ]
+        medicamentos: ["Paracetamol", "Dipirona", "Ibuprofeno"]
     },
 
     pressao: {
         nome: "Pressão arterial",
         descricao: "Exemplos de medicamentos utilizados no controle da pressão arterial:",
-        medicamentos: [
-            "Losartana",
-            "Hidroclorotiazida",
-            "Atenolol",
-            "Enalapril"
-        ]
+        medicamentos: ["Losartana", "Hidroclorotiazida", "Atenolol", "Enalapril"]
     },
 
     diabetes: {
         nome: "Diabetes",
         descricao: "Exemplos de medicamentos e insumos utilizados no tratamento do diabetes:",
-        medicamentos: [
-            "Metformina",
-            "Insulina humana",
-            "Glibenclamida"
-        ]
+        medicamentos: ["Metformina", "Insulina humana", "Glibenclamida"]
     },
 
     respiratorio: {
         nome: "Saúde respiratória",
         descricao: "Exemplos de medicamentos utilizados em tratamentos respiratórios:",
-        medicamentos: [
-            "Salbutamol",
-            "Budesonida",
-            "Beclometasona"
-        ]
+        medicamentos: ["Salbutamol", "Budesonida", "Beclometasona"]
     },
 
     infeccoes: {
         nome: "Infecções",
         descricao: "Alguns medicamentos utilizados no tratamento de infecções, conforme avaliação profissional:",
-        medicamentos: [
-            "Amoxicilina",
-            "Azitromicina",
-            "Metronidazol"
-        ]
+        medicamentos: ["Amoxicilina", "Azitromicina", "Metronidazol"]
     },
 
     "saude-mental": {
         nome: "Saúde mental",
         descricao: "Exemplos de medicamentos utilizados em tratamentos de saúde mental:",
-        medicamentos: [
-            "Fluoxetina",
-            "Amitriptilina",
-            "Sertralina"
-        ]
+        medicamentos: ["Fluoxetina", "Amitriptilina", "Sertralina"]
     }
 };
+
+// ==========================================
+// ELEMENTOS
+// ==========================================
 
 const categoriaSelect = document.getElementById("categoria-medicamento");
 const listaMedicamentos = document.getElementById("lista-medicamentos");
@@ -78,11 +57,147 @@ const unidadeInput = document.getElementById("unidade-retirada");
 const statusLocalizacao = document.getElementById("status-localizacao");
 const listaUnidades = document.getElementById("lista-unidades");
 
-let solicitacoes = JSON.parse(
-    localStorage.getItem("solicitacoesMedicamentos")
-) || [];
+// Campo opcional de data de retirada
+const dataRetiradaInput =
+    document.getElementById("data-retirada") ||
+    document.querySelector('[name="data-retirada"]');
+
+// ==========================================
+// DATAS
+// ==========================================
+
+function dataHojeISO() {
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+
+    return `${ano}-${mes}-${dia}`;
+}
+
+function normalizarData(data) {
+    if (!data) return dataHojeISO();
+
+    // Já está no formato AAAA-MM-DD
+    if (/^\d{4}-\d{2}-\d{2}$/.test(data)) {
+        return data;
+    }
+
+    // Converte DD/MM/AAAA para AAAA-MM-DD
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(data)) {
+        const partes = data.split("/");
+
+        return `${partes[2]}-${partes[1]}-${partes[0]}`;
+    }
+
+    return dataHojeISO();
+}
+
+function formatarData(data) {
+    if (!data) return "Data não informada";
+
+    const dataISO = normalizarData(data);
+    const partes = dataISO.split("-");
+
+    if (partes.length !== 3) return data;
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+// ==========================================
+// CARREGAR SOLICITAÇÕES
+// ==========================================
+
+function carregarSolicitacoes() {
+    try {
+        const dados = JSON.parse(
+            localStorage.getItem("solicitacoesMedicamentos") || "[]"
+        );
+
+        if (!Array.isArray(dados)) return [];
+
+        return dados.map(solicitacao => ({
+            ...solicitacao,
+            data: normalizarData(solicitacao.data)
+        }));
+
+    } catch (erro) {
+        console.error("Erro ao carregar solicitações:", erro);
+        return [];
+    }
+}
+
+let solicitacoes = carregarSolicitacoes();
 
 let medicamentosDisponiveis = [];
+
+// ==========================================
+// SINCRONIZAR COM PRÓXIMOS COMPROMISSOS
+// ==========================================
+
+function sincronizarCompromissosMedicamentos() {
+
+    let compromissos = [];
+
+    try {
+        compromissos = JSON.parse(
+            localStorage.getItem("compromissosSaude") || "[]"
+        );
+
+        if (!Array.isArray(compromissos)) {
+            compromissos = [];
+        }
+
+    } catch (erro) {
+        compromissos = [];
+    }
+
+    // Remove somente os compromissos criados pelos medicamentos.
+    // Vacinas e consultas permanecem preservadas.
+    compromissos = compromissos.filter(function(item) {
+        return item.origem !== "agendamentoMedicamento";
+    });
+
+    // Cria novamente os compromissos com os dados atualizados.
+    const compromissosMedicamentos = solicitacoes.map(function(solicitacao) {
+
+        return {
+            id: solicitacao.id,
+
+            tipo: "medicamento",
+
+            nome: solicitacao.medicamento,
+
+            data: normalizarData(solicitacao.data),
+
+            horario: "",
+
+            local: solicitacao.unidade || "Não informado",
+
+            status: "solicitada",
+
+            origem: "agendamentoMedicamento"
+        };
+
+    });
+
+    compromissos = compromissos.concat(compromissosMedicamentos);
+
+    localStorage.setItem(
+        "compromissosSaude",
+        JSON.stringify(compromissos)
+    );
+
+    // Atualiza a tela de próximos compromissos.
+    window.dispatchEvent(new Event("compromissosAtualizados"));
+    window.dispatchEvent(new Event("agendamentosAtualizados"));
+    window.dispatchEvent(new Event("medicamentosAtualizados"));
+}
+
+// ==========================================
+// MOSTRAR MEDICAMENTOS
+// ==========================================
 
 function mostrarMedicamentos(categoria) {
 
@@ -91,6 +206,7 @@ function mostrarMedicamentos(categoria) {
     medicamentosDisponiveis = [];
 
     if (!categoria) {
+
         respostaIA.textContent =
             "Assistente SUS: escolha uma categoria para visualizar sugestões de medicamentos.";
 
@@ -99,9 +215,7 @@ function mostrarMedicamentos(categoria) {
 
     const dados = categoriasMedicamentos[categoria];
 
-    if (!dados) {
-        return;
-    }
+    if (!dados) return;
 
     respostaIA.innerHTML = "";
 
@@ -137,7 +251,7 @@ function mostrarMedicamentos(categoria) {
 
             medicamentoInput.value = medicamento;
 
-            document.getElementById("form-medicamento").scrollIntoView({
+            formMedicamento.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
             });
@@ -164,6 +278,10 @@ categoriaSelect.addEventListener("change", function() {
     mostrarMedicamentos(this.value);
 });
 
+// ==========================================
+// SALVAR SOLICITAÇÕES
+// ==========================================
+
 function salvarSolicitacoes() {
 
     localStorage.setItem(
@@ -171,7 +289,14 @@ function salvarSolicitacoes() {
         JSON.stringify(solicitacoes)
     );
 
+    // Atualiza também o calendário.
+    sincronizarCompromissosMedicamentos();
+
 }
+
+// ==========================================
+// MOSTRAR SOLICITAÇÕES
+// ==========================================
 
 function mostrarSolicitacoes() {
 
@@ -211,7 +336,7 @@ function mostrarSolicitacoes() {
             : "Receita informada: Não";
 
         const data = document.createElement("p");
-        data.textContent = "Data: " + solicitacao.data;
+        data.textContent = "Data: " + formatarData(solicitacao.data);
 
         const status = document.createElement("p");
         status.textContent = "Status: Solicitação registrada localmente";
@@ -230,6 +355,9 @@ function mostrarSolicitacoes() {
             salvarSolicitacoes();
             mostrarSolicitacoes();
 
+            mensagemMedicamento.textContent =
+                "Solicitação excluída com sucesso.";
+
         });
 
         card.appendChild(nome);
@@ -247,21 +375,42 @@ function mostrarSolicitacoes() {
 
 }
 
+// ==========================================
+// REGISTRAR SOLICITAÇÃO
+// ==========================================
+
 formMedicamento.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
     const nome = document.getElementById("nome-paciente").value.trim();
+
     const medicamento = medicamentoInput.value.trim();
 
-    const quantidade = document.getElementById("quantidade-medicamento").value;
+    const quantidade =
+        document.getElementById("quantidade-medicamento").value;
+
     const unidade = unidadeInput.value.trim();
 
-    const observacao = document.getElementById("observacao-medicamento").value.trim();
+    const observacao =
+        document.getElementById("observacao-medicamento").value.trim();
 
-    const receita = document.getElementById("confirmacao-receita").checked;
+    const receita =
+        document.getElementById("confirmacao-receita").checked;
 
-    if (!nome || !medicamento || !unidade || Number(quantidade) < 1) {
+    // Se houver campo de data, utiliza a data escolhida.
+    // Caso não exista, utiliza a data atual.
+    const dataEscolhida = dataRetiradaInput
+        ? dataRetiradaInput.value
+        : dataHojeISO();
+
+    if (
+        !nome ||
+        !medicamento ||
+        !unidade ||
+        Number(quantidade) < 1 ||
+        !dataEscolhida
+    ) {
 
         mensagemMedicamento.textContent =
             "Preencha todos os campos obrigatórios.";
@@ -285,7 +434,7 @@ formMedicamento.addEventListener("submit", function(event) {
 
         receita: receita,
 
-        data: new Date().toLocaleDateString("pt-BR")
+        data: normalizarData(dataEscolhida)
 
     };
 
@@ -295,7 +444,7 @@ formMedicamento.addEventListener("submit", function(event) {
     mostrarSolicitacoes();
 
     mensagemMedicamento.textContent =
-        "Solicitação registrada neste navegador com sucesso!";
+        "Solicitação registrada com sucesso! Ela também foi adicionada aos próximos compromissos.";
 
     formMedicamento.reset();
 
@@ -304,8 +453,9 @@ formMedicamento.addEventListener("submit", function(event) {
 
 });
 
-
+// ==========================================
 // LOCALIZAR UNIDADES DE SAÚDE
+// ==========================================
 
 function calcularDistancia(lat1, lon1, lat2, lon2) {
 
@@ -328,21 +478,13 @@ function calcularDistancia(lat1, lon1, lat2, lon2) {
 
 function obterNomeUnidade(tags) {
 
-    if (tags.name) {
-        return tags.name;
-    }
+    if (tags.name) return tags.name;
 
-    if (tags.amenity === "pharmacy") {
-        return "Farmácia";
-    }
+    if (tags.amenity === "pharmacy") return "Farmácia";
 
-    if (tags.amenity === "hospital") {
-        return "Hospital";
-    }
+    if (tags.amenity === "hospital") return "Hospital";
 
-    if (tags.amenity === "clinic") {
-        return "Clínica de saúde";
-    }
+    if (tags.amenity === "clinic") return "Clínica de saúde";
 
     return "Unidade de saúde";
 
@@ -354,9 +496,7 @@ function obterTipoUnidade(tags) {
         return "Farmácia";
     }
 
-    if (tags.amenity === "hospital") {
-        return "Hospital";
-    }
+    if (tags.amenity === "hospital") return "Hospital";
 
     if (tags.amenity === "clinic" || tags.healthcare === "clinic") {
         return "Clínica";
@@ -412,9 +552,7 @@ async function buscarUnidades(lat, lon) {
                 body: "data=" + encodeURIComponent(consulta)
             });
 
-            if (!resposta.ok) {
-                continue;
-            }
+            if (!resposta.ok) continue;
 
             dados = await resposta.json();
             break;
@@ -557,6 +695,10 @@ async function buscarUnidades(lat, lon) {
 
 }
 
+// ==========================================
+// BOTÃO DE LOCALIZAÇÃO
+// ==========================================
+
 botaoBuscarUnidade.addEventListener("click", function() {
 
     if (!navigator.geolocation) {
@@ -612,5 +754,29 @@ botaoBuscarUnidade.addEventListener("click", function() {
     );
 
 });
+
+// ==========================================
+// ATUALIZAÇÃO ENTRE ABAS
+// ==========================================
+
+window.addEventListener("storage", function(evento) {
+
+    if (evento.key === "solicitacoesMedicamentos") {
+
+        solicitacoes = carregarSolicitacoes();
+
+        sincronizarCompromissosMedicamentos();
+        mostrarSolicitacoes();
+
+    }
+
+});
+
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
+
+// Atualiza registros antigos e sincroniza com o calendário.
+salvarSolicitacoes();
 
 mostrarSolicitacoes();

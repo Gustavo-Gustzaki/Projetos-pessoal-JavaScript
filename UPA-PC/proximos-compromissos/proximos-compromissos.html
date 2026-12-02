@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Próximos Compromissos</title>
+
+    <link rel="stylesheet" href="compromissos.css">
+    <script src="compromissos.js" defer></script>
+</head>
+
+<body>
+
+    <aside id="barra-lateral">
+
+    <div class="barra-topo">
+        <div id="logo">✚</div>
+
+        <div>
+            <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+            <p class="barra-subtitulo">Saúde conectada</p>
+        </div>
+    </div>
+
+    <div class="barra-divisor"></div>
+
+    <p class="barra-titulo">MENU PRINCIPAL</p>
+
+    <nav class="barra-menu" aria-label="Menu principal">
+
+        <a href="../tela-inicial/index.html" class="barra-botao ativo">
+            <span class="barra-icone">🏠</span>
+            <span>Início</span>
+        </a>
+
+        <a href="../agendar-consultas/Agendar-Consultas.html" class="barra-botao">
+            <span class="barra-icone">📝</span>
+            <span>Agendar Consultas</span>
+        </a>
+
+        <a href="../Pronto-Socorro/Pronto-Socorro.html" class="barra-botao">
+            <span class="barra-icone">🆘</span>
+            <span>Pronto-Socorro</span>
+        </a>
+         <a href="../vacinação/vacinacao.htm" class="barra-botao">
+            <span class="barra-icone">💉</span>
+            <span>Vacinação</span>
+        </a>
+        <a href="../medicamentos/medicamentos.htm" class="barra-botao">
+            <span class="barra-icone">💊</span>
+            <span>Medicamento</span>
+        </a>
+        <a href="../proximos-compromissos/proximos-compromissos.html" class="barra-botao">
+            <span class="barra-icone">🗓️</span>
+            <span>proximos compromissos</span>
+        </a>
+
+        <a href="../Conversa-com-IA/conversa-IA.htm" class="barra-botao botao-ia">
+            <span class="ia-icone">✦</span>
+
+            <span>
+                <strong>Conversa com IA</strong>
+                <small>Assistente inteligente</small>
+            </span>
+
+            <span class="ia-seta">›</span>
+        </a>
+
+    </nav>
+
+    <div class="barra-rodape">
+
+        <div class="rodape-status"></div>
+
+        <div>
+            <strong>Sistema ativo</strong>
+            <small>Assistente SUS Inteligente</small>
+        </div>
+
+    </div>
+
+</aside>
+
+
+    <main>
+
+        <!-- CABEÇALHO -->
+
+        <header>
+
+            <div id="boas-vindas">
+                <p>Próximos compromissos</p>
+                <span>
+                    Acompanhe suas vacinações, consultas e retiradas de medicamentos.
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- RESUMO DOS COMPROMISSOS -->
+
+        <section id="resumo-compromissos">
+
+            <div class="card-resumo">
+                <div class="resumo-icone icone-vacina">💉</div>
+
+                <div>
+                    <span>Vacinações</span>
+                    <h2 id="total-vacinas">0</h2>
+                </div>
+            </div>
+
+            <div class="card-resumo">
+                <div class="resumo-icone icone-consulta">🩺</div>
+
+                <div>
+                    <span>Consultas</span>
+                    <h2 id="total-consultas">0</h2>
+                </div>
+            </div>
+
+            <div class="card-resumo">
+                <div class="resumo-icone icone-medicamento">💊</div>
+
+                <div>
+                    <span>Medicamentos</span>
+                    <h2 id="total-medicamentos">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CALENDÁRIO -->
+
+        <section id="section-calendario">
+
+            <div id="cabecalho-calendario">
+
+                <div>
+                    <h2>Calendário de compromissos</h2>
+                    <p>Visualize seus compromissos de saúde.</p>
+                </div>
+
+                <div id="navegacao-calendario">
+
+                    <button id="mes-anterior" aria-label="Mês anterior">
+                        ‹
+                    </button>
+
+                    <h3 id="mes-atual">Dezembro de 2026</h3>
+
+                    <button id="proximo-mes" aria-label="Próximo mês">
+                        ›
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- LEGENDA -->
+
+            <div id="legenda-calendario">
+
+                <div class="legenda-item">
+                    <span class="ponto-legenda ponto-vacina"></span>
+                    Vacinação
+                </div>
+
+                <div class="legenda-item">
+                    <span class="ponto-legenda ponto-consulta"></span>
+                    Consulta médica
+                </div>
+
+                <div class="legenda-item">
+                    <span class="ponto-legenda ponto-medicamento"></span>
+                    Retirada de medicamentos
+                </div>
+
+            </div>
+
+
+            <!-- DIAS DA SEMANA -->
+
+            <div id="dias-semana">
+
+                <div>Dom</div>
+                <div>Seg</div>
+                <div>Ter</div>
+                <div>Qua</div>
+                <div>Qui</div>
+                <div>Sex</div>
+                <div>Sáb</div>
+
+            </div>
+
+
+            <!-- DIAS DO CALENDÁRIO -->
+
+            <div id="dias-calendario">
+
+                <!-- Preenchido pelo JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPROMISSOS DO DIA -->
+
+        <section id="section-compromissos-dia">
+
+            <div id="titulo-dia">
+
+                <div>
+                    <h2 id="titulo-data-selecionada">
+                        Compromissos do dia
+                    </h2>
+
+                    <p>
+                        Veja os detalhes dos seus compromissos.
+                    </p>
+                </div>
+
+                <span id="contador-dia">0 compromissos</span>
+
+            </div>
+
+
+            <div id="lista-compromissos-dia">
+
+                <div class="mensagem-vazia">
+                    <span>📅</span>
+                    <h3>Nenhum compromisso selecionado</h3>
+                    <p>Selecione um dia no calendário para visualizar seus compromissos.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRÓXIMOS COMPROMISSOS -->
+
+        <section id="section-proximos">
+
+            <div id="titulo-proximos">
+
+                <div>
+                    <h2>Próximos compromissos</h2>
+                    <p>Confira o que está agendado para os próximos dias.</p>
+                </div>
+
+            </div>
+
+            <div id="lista-proximos">
+
+                <!-- Preenchido pelo JavaScript -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

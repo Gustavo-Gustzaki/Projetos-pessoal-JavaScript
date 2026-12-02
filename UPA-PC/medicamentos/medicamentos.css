@@ -10,9 +10,9 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f7fb;
-    color: #263445;
+     background-color: #eef2f7;
+    font-family: Arial, sans-serif;
+    color: #071936;
 }
 
 /* ==========================================================
@@ -132,7 +132,6 @@ body {
 .barra-titulo-ia {
     margin-top: 38px;
 }
-
 .barra-menu a {
     text-decoration: none;
 }
@@ -153,12 +152,59 @@ body {
     color: #ffffff;
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --azul-escuro: #071936;
+    --azul: #1261a0;
+    --azul-claro: #eaf4fc;
+    --fundo: #f4f7fb;
+    --branco: #ffffff;
+    --texto: #26364a;
+    --cinza: #718096;
+    --borda: #e1e8f0;
+    --verde: #16865b;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+/* ==========================================================
+   BOTÃO CONSULTAR IA
+========================================================== */
+
 .botao-ia {
     margin-top: 12px;
+    background: linear-gradient(110deg, #0865dc, #3288f5);
+    color: white !important;
+    border: none;
+    box-shadow: 0 5px 16px rgba(0, 86, 210, 0.25);
+}
+
+.botao-ia:hover {
+    background: linear-gradient(110deg, #0756bd, #2677df);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 86, 210, 0.35);
 }
 
 .ia-icone {
-    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.18);
+    font-size: 19px;
 }
 
 .botao-ia strong,
@@ -166,32 +212,41 @@ body {
     display: block;
 }
 
+.botao-ia strong {
+    font-size: 13px;
+}
+
 .botao-ia small {
+    margin-top: 3px;
     font-size: 10px;
-    margin-top: 4px;
+    font-weight: normal;
+    color: #d6e7ff;
 }
 
 .ia-seta {
     margin-left: auto;
-    font-size: 22px;
+    font-size: 23px;
+    color: #d6e7ff;
 }
 
+/* RODAPÉ */
+
 .barra-rodape {
-    margin-top: auto;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 13px 8px;
+    gap: 11px;
+    margin-top: auto;
+    padding: 15px 10px;
     border-top: 1px solid rgba(255,255,255,0.13);
-    color: white;
 }
 
 .rodape-status {
     width: 9px;
     height: 9px;
-    background: #24bd78;
-    border-radius: 50%;
     flex-shrink: 0;
+    border-radius: 50%;
+    background: #20cf78;
+    box-shadow: 0 0 9px rgba(32,207,120,0.6);
 }
 
 .barra-rodape strong,
@@ -200,15 +255,15 @@ body {
 }
 
 .barra-rodape strong {
+    color: #e5edfa;
     font-size: 12px;
 }
 
 .barra-rodape small {
-    color: #a9bad3;
+    color: #8fa5c4;
     font-size: 10px;
     margin-top: 3px;
 }
-
 /* ==========================================================
    CONTEÚDO PRINCIPAL
 ========================================================== */

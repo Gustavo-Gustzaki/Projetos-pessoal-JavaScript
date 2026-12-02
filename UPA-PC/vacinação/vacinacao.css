@@ -159,101 +159,35 @@ body {
     color: var(--texto);
 }
 
-/* BARRA LATERAL */
-
-#barra-lateral {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 250px;
-    height: 100vh;
-    padding: 28px 20px;
-    background: linear-gradient(180deg, #071936 0%, #0a2854 100%);
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 4px 0 18px rgba(7, 25, 54, 0.10);
-    overflow-y: auto;
-}
-
-.barra-topo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-#logo {
-    width: 43px;
-    height: 43px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
-    color: var(--azul);
-    border-radius: 12px;
-    font-size: 27px;
-    font-weight: bold;
-}
-
-#barra-h2 {
-    color: white;
-    font-size: 17px;
-}
-
-#barra-h2 span {
-    color: #64b5f6;
-}
-
-.barra-subtitulo {
-    color: #a9bdd5;
-    font-size: 11px;
-    margin-top: 4px;
-}
-
-.barra-divisor {
-    height: 1px;
-    background: rgba(255,255,255,0.15);
-    margin: 28px 0;
-}
-
-.barra-titulo {
-    color: #829bb9;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 14px;
-}
-
-.barra-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.barra-menu a {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px;
-    border-radius: 9px;
-    text-decoration: none;
-    color: #c3d3e5;
-    transition: 0.2s;
-}
-
-.barra-menu a:hover,
-.barra-menu a.ativo {
-    background: rgba(255,255,255,0.13);
-    color: white;
-}
-
-.barra-icone {
-    font-size: 21px;
-}
+/* ==========================================================
+   BOTÃO CONSULTAR IA
+========================================================== */
 
 .botao-ia {
     margin-top: 12px;
-    background: rgba(36, 131, 214, 0.22);
+    background: linear-gradient(110deg, #0865dc, #3288f5);
+    color: white !important;
+    border: none;
+    box-shadow: 0 5px 16px rgba(0, 86, 210, 0.25);
+}
+
+.botao-ia:hover {
+    background: linear-gradient(110deg, #0756bd, #2677df);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 86, 210, 0.35);
+}
+
+.ia-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.18);
+    font-size: 19px;
 }
 
 .botao-ia strong,
@@ -261,35 +195,41 @@ body {
     display: block;
 }
 
-.botao-ia small {
-    font-size: 10px;
-    color: #a9bdd5;
-    margin-top: 4px;
+.botao-ia strong {
+    font-size: 13px;
 }
 
-.ia-icone {
-    font-size: 22px;
+.botao-ia small {
+    margin-top: 3px;
+    font-size: 10px;
+    font-weight: normal;
+    color: #d6e7ff;
 }
 
 .ia-seta {
     margin-left: auto;
     font-size: 23px;
+    color: #d6e7ff;
 }
+
+/* RODAPÉ */
 
 .barra-rodape {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
     margin-top: auto;
-    padding-top: 25px;
-    color: white;
+    padding: 15px 10px;
+    border-top: 1px solid rgba(255,255,255,0.13);
 }
 
 .rodape-status {
     width: 9px;
     height: 9px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: #31d69b;
+    background: #20cf78;
+    box-shadow: 0 0 9px rgba(32,207,120,0.6);
 }
 
 .barra-rodape strong,
@@ -298,13 +238,14 @@ body {
 }
 
 .barra-rodape strong {
+    color: #e5edfa;
     font-size: 12px;
 }
 
 .barra-rodape small {
-    color: #a9bdd5;
+    color: #8fa5c4;
     font-size: 10px;
-    margin-top: 4px;
+    margin-top: 3px;
 }
 
 /* CONTEÚDO PRINCIPAL */

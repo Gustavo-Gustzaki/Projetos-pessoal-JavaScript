@@ -20,6 +20,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
 
+    // ==========================================
+    // FUNÇÕES DE DATA
+    // ==========================================
+
     function dataLocalISO(data) {
         const ano = data.getFullYear();
         const mes = String(data.getMonth() + 1).padStart(2, "0");
@@ -28,297 +32,191 @@ document.addEventListener("DOMContentLoaded", function () {
         return `${ano}-${mes}-${dia}`;
     }
 
-    if (dataAgendamento) {
-        dataAgendamento.min = dataLocalISO(hoje);
+    function formatarData(data) {
+        if (!data) return "Data não informada";
+
+        const partes = data.split("-");
+
+        if (partes.length !== 3) return data;
+
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
     }
 
-    if (mesAtual) {
-        mesAtual.textContent = hoje.toLocaleDateString("pt-BR", {
-            month: "long",
-            year: "numeric"
-        });
-    }
-
+    // ==========================================
     // CAMPANHAS DE VACINAÇÃO
+    // ==========================================
 
     function mostrarCampanhas() {
-
         if (!listaCampanhas) return;
 
-        const ano = hoje.getFullYear();
         const mes = hoje.getMonth();
+        const ano = hoje.getFullYear();
 
-        const campanhas = [];
+        let campanhas = [];
 
         if (ano === 2026 && mes === 10) {
-
-            campanhas.push({
-                nome: "HPV",
-                icone: "🛡️",
-                tag: "Destaque do mês",
-                descricao: "Estratégia de resgate vacinal para jovens de 15 a 19 anos sem histórico de vacinação contra HPV.",
-                publico: "Público: jovens de 15 a 19 anos. Consulte a UBS sobre o prazo e a disponibilidade."
-            });
-
-            campanhas.push({
-                nome: "Covid-19",
-                icone: "💉",
-                tag: "Atenção",
-                descricao: "Mantenha a vacinação contra a Covid-19 atualizada, conforme as recomendações do Ministério da Saúde.",
-                publico: "Público: conforme os grupos e intervalos recomendados."
-            });
-
+            campanhas.push(
+                {
+                    nome: "Vacinação contra HPV",
+                    descricao: "Consulte a UBS sobre a disponibilidade."
+                },
+                {
+                    nome: "Vacinação contra Covid-19",
+                    descricao: "Consulte a UBS sobre a disponibilidade."
+                }
+            );
         } else {
-
-            campanhas.push({
-                nome: "Vacinação de rotina",
-                icone: "📋",
-                tag: "Durante todo o ano",
-                descricao: "As vacinas do Calendário Nacional de Vacinação são oferecidas durante todo o ano, conforme idade e histórico.",
-                publico: "Público: crianças, adolescentes, adultos e idosos."
-            });
-
-            campanhas.push({
-                nome: "Atualização da caderneta",
-                icone: "🩺",
-                tag: "Sempre importante",
-                descricao: "A equipe da UBS pode verificar doses pendentes e orientar a atualização da caderneta.",
-                publico: "Público: pessoas com histórico vacinal incompleto."
-            });
+            campanhas.push(
+                {
+                    nome: "Vacinação de rotina",
+                    descricao: "Confira se sua caderneta está atualizada."
+                },
+                {
+                    nome: "Atualização da caderneta",
+                    descricao: "Consulte a unidade de saúde."
+                }
+            );
         }
 
-        const vacinasRotina = [
+        campanhas.push(
             {
-                nome: "Influenza (gripe)",
-                icone: "🌿",
-                tag: "Vacina de rotina",
-                descricao: "A vacinação segue a estratégia anual e os grupos definidos pelo Ministério da Saúde.",
-                publico: "Consulte a disponibilidade na UBS."
+                nome: "Influenza",
+                descricao: "Consulte o calendário e os grupos contemplados."
             },
             {
                 nome: "Hepatite B",
-                icone: "🧬",
-                tag: "Calendário SUS",
-                descricao: "Faz parte do calendário de vacinação e pode ser indicada para atualização de esquemas incompletos.",
-                publico: "A indicação depende do histórico de doses."
+                descricao: "Verifique se as doses estão em dia."
             }
-        ];
-
-        campanhas.push(...vacinasRotina);
+        );
 
         listaCampanhas.innerHTML = "";
 
-        campanhas.forEach(function (vacina) {
+        campanhas.forEach(function (campanha) {
+            const item = document.createElement("div");
 
-            const card = document.createElement("article");
-            card.className = "card-vacina";
-
-            const topo = document.createElement("div");
-            topo.className = "card-topo";
-
-            const icone = document.createElement("div");
-            icone.className = "icone-vacina";
-            icone.textContent = vacina.icone;
-
-            const tag = document.createElement("span");
-            tag.className = "tag-vacina";
-            tag.textContent = vacina.tag;
-
-            topo.appendChild(icone);
-            topo.appendChild(tag);
+            item.className = "campanha";
 
             const titulo = document.createElement("h3");
-            titulo.textContent = vacina.nome;
+            titulo.textContent = campanha.nome;
 
             const descricao = document.createElement("p");
-            descricao.textContent = vacina.descricao;
+            descricao.textContent = campanha.descricao;
 
-            const publico = document.createElement("p");
-            publico.className = "publico";
-            publico.textContent = vacina.publico;
+            item.appendChild(titulo);
+            item.appendChild(descricao);
 
-            card.appendChild(topo);
-            card.appendChild(titulo);
-            card.appendChild(descricao);
-            card.appendChild(publico);
-
-            listaCampanhas.appendChild(card);
+            listaCampanhas.appendChild(item);
         });
+
+        if (mesAtual) {
+            mesAtual.textContent = hoje.toLocaleDateString("pt-BR", {
+                month: "long",
+                year: "numeric"
+            });
+        }
     }
 
-    // CÁLCULO DE IDADE
+    // ==========================================
+    // CONSULTA DE VACINAS POR IDADE
+    // ==========================================
 
     function calcularIdade(data) {
-
         const nascimento = new Date(data + "T00:00:00");
+        const atual = new Date();
 
-        let idade = hoje.getFullYear() - nascimento.getFullYear();
+        let idade = atual.getFullYear() - nascimento.getFullYear();
 
-        const aindaNaoFezAniversario =
-            hoje.getMonth() < nascimento.getMonth() ||
-            (
-                hoje.getMonth() === nascimento.getMonth() &&
-                hoje.getDate() < nascimento.getDate()
-            );
+        const mes = atual.getMonth() - nascimento.getMonth();
 
-        if (aindaNaoFezAniversario) {
+        if (
+            mes < 0 ||
+            (mes === 0 && atual.getDate() < nascimento.getDate())
+        ) {
             idade--;
         }
 
         return idade;
     }
 
-    // ORIENTAÇÕES DE VACINAÇÃO
-
-    function adicionarOrientacao(nome, descricao) {
-
+    function adicionarOrientacao(titulo, descricao) {
         const item = document.createElement("div");
-        item.className = "item-proxima";
+        item.className = "orientacao-vacina";
 
-        const titulo = document.createElement("strong");
-        titulo.textContent = nome;
+        const h3 = document.createElement("h3");
+        h3.textContent = titulo;
 
-        const texto = document.createElement("p");
-        texto.textContent = descricao;
+        const p = document.createElement("p");
+        p.textContent = descricao;
 
-        item.appendChild(titulo);
-        item.appendChild(texto);
+        item.appendChild(h3);
+        item.appendChild(p);
 
         resultadoProximas.appendChild(item);
     }
 
     function consultarVacinas() {
-
         if (!dataNascimento || !resultadoProximas) return;
 
-        const nascimento = dataNascimento.value;
+        const data = dataNascimento.value;
 
-        if (!nascimento) {
+        if (!data) {
             resultadoProximas.textContent =
                 "Informe sua data de nascimento.";
             return;
         }
 
-        const dataInformada = new Date(nascimento + "T00:00:00");
+        const nascimento = new Date(data + "T00:00:00");
 
-        if (Number.isNaN(dataInformada.getTime()) || dataInformada > hoje) {
+        if (Number.isNaN(nascimento.getTime()) || nascimento > hoje) {
             resultadoProximas.textContent =
                 "Informe uma data de nascimento válida.";
             return;
         }
 
-        const idade = calcularIdade(nascimento);
+        const idade = calcularIdade(data);
 
         resultadoProximas.innerHTML = "";
 
-        const titulo = document.createElement("strong");
-        titulo.textContent = `Idade identificada: ${idade} anos`;
-
-        resultadoProximas.appendChild(titulo);
-
-        const explicacao = document.createElement("p");
-        explicacao.textContent =
-            "Confira as orientações abaixo com sua caderneta. A idade sozinha não permite identificar todas as doses pendentes.";
-
-        resultadoProximas.appendChild(explicacao);
+        adicionarOrientacao(
+            "Idade calculada",
+            `Idade: ${idade} anos.`
+        );
 
         if (idade < 1) {
-
             adicionarOrientacao(
-                "Calendário do bebê",
-                "Confira BCG, hepatite B, penta, poliomielite, rotavírus, pneumocócica, meningocócica, influenza e demais doses previstas para cada idade."
+                "Primeiro ano de vida",
+                "Consulte a UBS para verificar as vacinas indicadas para cada fase."
             );
-
+        } else if (idade < 5) {
+            adicionarOrientacao(
+                "Infância",
+                "Verifique as doses de reforço e a atualização da caderneta."
+            );
         } else if (idade < 10) {
-
             adicionarOrientacao(
-                "Calendário infantil",
-                "Confira as doses de BCG, hepatite B, penta, poliomielite, rotavírus, pneumocócica, meningocócica, febre amarela, tríplice viral, DTP e demais vacinas indicadas."
+                "Infância e idade escolar",
+                "Confira a situação das vacinas de rotina."
             );
-
-            if (idade >= 9) {
-                adicionarOrientacao(
-                    "HPV",
-                    "A vacinação contra HPV é indicada para meninas e meninos de 9 a 14 anos, conforme o esquema vigente."
-                );
-            }
-
-        } else if (idade <= 19) {
-
-            if (idade >= 10 && idade <= 14) {
-
-                adicionarOrientacao(
-                    "Dengue",
-                    "Confira a indicação da vacina para a faixa de 10 a 14 anos e o histórico das doses."
-                );
-            }
-
-            if (idade >= 11 && idade <= 14) {
-
-                adicionarOrientacao(
-                    "Meningocócica ACWY",
-                    "Confira se a dose indicada para adolescentes de 11 a 14 anos já foi registrada."
-                );
-            }
-
-            if (idade <= 14) {
-
-                adicionarOrientacao(
-                    "HPV",
-                    "Confira se a vacinação contra HPV já foi realizada."
-                );
-
-            } else {
-
-                adicionarOrientacao(
-                    "HPV - resgate em 2026",
-                    "Jovens de 15 a 19 anos sem histórico de vacinação podem consultar a UBS sobre a estratégia de resgate de 2026."
-                );
-            }
-
+        } else if (idade < 20) {
             adicionarOrientacao(
-                "Hepatite B, dT, febre amarela e tríplice viral",
-                "Confira se os esquemas estão completos e se existem reforços ou doses pendentes."
+                "Adolescência",
+                "Consulte a UBS sobre vacinas recomendadas para sua faixa etária."
             );
-
-            adicionarOrientacao(
-                "Covid-19 e influenza",
-                "Verifique as recomendações atuais para sua faixa etária e os grupos prioritários."
-            );
-
         } else if (idade < 60) {
-
             adicionarOrientacao(
-                "Hepatite B",
-                "Confira se o esquema de vacinação está completo."
+                "Vida adulta",
+                "Verifique as vacinas indicadas para adultos."
             );
-
-            adicionarOrientacao(
-                "Dupla adulto (dT)",
-                "Confira o esquema contra difteria e tétano e a necessidade de reforços."
-            );
-
-            adicionarOrientacao(
-                "Febre amarela e tríplice viral",
-                "A necessidade de doses depende do histórico e das recomendações para sua faixa etária."
-            );
-
-            adicionarOrientacao(
-                "Covid-19 e influenza",
-                "Consulte as recomendações atuais para seu grupo e a disponibilidade na UBS."
-            );
-
         } else {
-
             adicionarOrientacao(
-                "Vacinação do idoso",
-                "Confira especialmente influenza, Covid-19, hepatite B, dupla adulto e outras vacinas indicadas conforme o histórico."
+                "Pessoa idosa",
+                "Consulte a UBS sobre vacinas recomendadas para pessoas idosas."
             );
         }
 
         adicionarOrientacao(
-            "Confirmação na UBS",
-            "Leve sua caderneta de vacinação. A equipe de saúde poderá confirmar quais doses você precisa tomar e quando."
+            "Importante",
+            "As orientações são gerais. A equipe de saúde deve conferir sua caderneta e informar as vacinas indicadas."
         );
     }
 
@@ -326,263 +224,123 @@ document.addEventListener("DOMContentLoaded", function () {
         botaoConsultar.addEventListener("click", consultarVacinas);
     }
 
-    // LOCALIZAÇÃO E BUSCA DA UBS MAIS PRÓXIMA
+    // ==========================================
+    // BUSCA DE UBS PRÓXIMA
+    // ==========================================
 
-    function atualizarStatusUBS(mensagem) {
-
-        if (statusUBS) {
-            statusUBS.textContent = mensagem;
-        }
-    }
-
-    function calcularDistancia(lat1, lon1, lat2, lon2) {
-
-        const raioTerra = 6371;
-
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-
-        const a =
-            Math.sin(dLat / 2) ** 2 +
-            Math.cos(lat1 * Math.PI / 180) *
-            Math.cos(lat2 * Math.PI / 180) *
-            Math.sin(dLon / 2) ** 2;
-
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-        return raioTerra * c;
-    }
-
-    function formatarEnderecoUBS(tags) {
-
-        const partes = [];
-
-        if (tags?.["addr:street"]) {
-            partes.push(tags["addr:street"]);
-        }
-
-        if (tags?.["addr:housenumber"]) {
-            partes.push(tags["addr:housenumber"]);
-        }
-
-        if (tags?.["addr:suburb"]) {
-            partes.push(tags["addr:suburb"]);
-        }
-
-        if (tags?.["addr:city"]) {
-            partes.push(tags["addr:city"]);
-        }
-
-        return partes.length
-            ? partes.join(", ")
-            : "Endereço não cadastrado";
-    }
-
-    async function pesquisarUBS(latitude, longitude) {
-
-        atualizarStatusUBS(
-            "Pesquisando unidades de saúde próximas..."
-        );
-
-        const raio = 10000;
-
-        const consulta = `
-            [out:json][timeout:25];
-
-            (
-                node["amenity"~"^(clinic|health_post|doctors)$"]
-                    (around:${raio},${latitude},${longitude});
-
-                way["amenity"~"^(clinic|health_post|doctors)$"]
-                    (around:${raio},${latitude},${longitude});
-
-                relation["amenity"~"^(clinic|health_post|doctors)$"]
-                    (around:${raio},${latitude},${longitude});
-
-                node["healthcare"~"^(clinic|health_post|vaccination_centre|centre|nurse)$"]
-                    (around:${raio},${latitude},${longitude});
-
-                way["healthcare"~"^(clinic|health_post|vaccination_centre|centre|nurse)$"]
-                    (around:${raio},${latitude},${longitude});
-
-                relation["healthcare"~"^(clinic|health_post|vaccination_centre|centre|nurse)$"]
-                    (around:${raio},${latitude},${longitude});
-
-                node["healthcare:speciality"="vaccination"]
-                    (around:${raio},${latitude},${longitude});
-
-                way["healthcare:speciality"="vaccination"]
-                    (around:${raio},${latitude},${longitude});
-
-                relation["healthcare:speciality"="vaccination"]
-                    (around:${raio},${latitude},${longitude});
-            );
-
-            out center tags;
-        `;
-
-        const resposta = await fetch(
-            "https://overpass-api.de/api/interpreter",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
-                },
-                body: "data=" + encodeURIComponent(consulta)
-            }
-        );
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao consultar unidades de saúde.");
-        }
-
-        const dados = await resposta.json();
-
-        if (!dados.elements || dados.elements.length === 0) {
-            atualizarStatusUBS(
-                "Nenhuma unidade cadastrada foi encontrada em um raio de 10 km. Você pode preencher manualmente."
-            );
-            return;
-        }
-
-        const unidades = dados.elements.map(function (unidade) {
-
-            const lat = unidade.lat ?? unidade.center?.lat;
-            const lon = unidade.lon ?? unidade.center?.lon;
-
-            if (lat == null || lon == null) {
-                return null;
-            }
-
-            const tags = unidade.tags || {};
-
-            const nome =
-                tags.name ||
-                tags["official_name"] ||
-                tags["operator"] ||
-                "Unidade de saúde sem nome";
-
-            return {
-                nome: nome,
-                endereco: formatarEnderecoUBS(tags),
-                distancia: calcularDistancia(
-                    latitude,
-                    longitude,
-                    lat,
-                    lon
-                )
-            };
-
-        }).filter(Boolean);
-
-        if (unidades.length === 0) {
-            atualizarStatusUBS(
-                "Não foi possível identificar os endereços das unidades encontradas."
-            );
-            return;
-        }
-
-        unidades.sort(function (a, b) {
-            return a.distancia - b.distancia;
-        });
-
-        const maisProxima = unidades[0];
-
-        if (campoUBS) {
-            campoUBS.value =
-                maisProxima.nome + " - " + maisProxima.endereco;
-        }
-
-        atualizarStatusUBS(
-            "Unidade cadastrada mais próxima encontrada! Aproximadamente " +
-            maisProxima.distancia.toFixed(2) +
-            " km de distância em linha reta."
-        );
-    }
-
-    function buscarUBS() {
+    async function buscarUBS() {
+        if (!campoUBS || !statusUBS) return;
 
         if (!navigator.geolocation) {
-            atualizarStatusUBS(
-                "Seu navegador não permite acessar a localização. Informe a UBS manualmente."
-            );
+            statusUBS.textContent =
+                "Seu navegador não oferece localização.";
             return;
         }
 
-        if (botaoBuscarUBS) {
-            botaoBuscarUBS.disabled = true;
-            botaoBuscarUBS.textContent = "Buscando...";
-        }
-
-        atualizarStatusUBS("Obtendo sua localização...");
+        statusUBS.textContent = "Buscando unidades de saúde...";
 
         navigator.geolocation.getCurrentPosition(
-
             async function (posicao) {
-
                 const latitude = posicao.coords.latitude;
                 const longitude = posicao.coords.longitude;
 
-                try {
+                const consulta = `
+                    [out:json];
+                    (
+                        node["amenity"="clinic"](around:5000,${latitude},${longitude});
+                        node["amenity"="hospital"](around:5000,${latitude},${longitude});
+                        node["healthcare"](around:5000,${latitude},${longitude});
+                        way["amenity"="clinic"](around:5000,${latitude},${longitude});
+                        way["amenity"="hospital"](around:5000,${latitude},${longitude});
+                        relation["amenity"="clinic"](around:5000,${latitude},${longitude});
+                        relation["amenity"="hospital"](around:5000,${latitude},${longitude});
+                    );
+                    out center tags;
+                `;
 
-                    await pesquisarUBS(latitude, longitude);
+                try {
+                    const resposta = await fetch(
+                        "https://overpass-api.de/api/interpreter",
+                        {
+                            method: "POST",
+                            body: consulta
+                        }
+                    );
+
+                    if (!resposta.ok) {
+                        throw new Error("Erro na consulta.");
+                    }
+
+                    const dados = await resposta.json();
+
+                    if (!dados.elements || dados.elements.length === 0) {
+                        statusUBS.textContent =
+                            "Nenhuma unidade encontrada nas proximidades.";
+                        return;
+                    }
+
+                    const unidades = dados.elements.map(function (elemento) {
+                        const lat = elemento.lat || elemento.center?.lat;
+                        const lon = elemento.lon || elemento.center?.lon;
+
+                        if (!lat || !lon) return null;
+
+                        const nome =
+                            elemento.tags?.name || "Unidade de saúde";
+
+                        const endereco = [
+                            elemento.tags?.["addr:street"],
+                            elemento.tags?.["addr:housenumber"],
+                            elemento.tags?.["addr:city"]
+                        ].filter(Boolean).join(", ");
+
+                        const distancia = Math.sqrt(
+                            Math.pow(latitude - lat, 2) +
+                            Math.pow(longitude - lon, 2)
+                        );
+
+                        return {
+                            nome,
+                            endereco,
+                            distancia
+                        };
+                    }).filter(Boolean);
+
+                    unidades.sort(function (a, b) {
+                        return a.distancia - b.distancia;
+                    });
+
+                    if (unidades.length === 0) {
+                        statusUBS.textContent =
+                            "Não foi possível identificar as unidades.";
+                        return;
+                    }
+
+                    campoUBS.innerHTML = "";
+
+                    unidades.forEach(function (unidade) {
+                        const opcao = document.createElement("option");
+
+                        opcao.value = unidade.endereco
+                            ? `${unidade.nome} - ${unidade.endereco}`
+                            : unidade.nome;
+
+                        opcao.textContent = opcao.value;
+
+                        campoUBS.appendChild(opcao);
+                    });
+
+                    statusUBS.textContent =
+                        `${unidades.length} unidade(s) encontrada(s). Confirme os dados com a UBS.`;
 
                 } catch (erro) {
-
-                    console.error("Erro ao pesquisar UBS:", erro);
-
-                    atualizarStatusUBS(
-                        "Não foi possível pesquisar as unidades. Verifique sua conexão ou informe a UBS manualmente."
-                    );
-
-                } finally {
-
-                    if (botaoBuscarUBS) {
-                        botaoBuscarUBS.disabled = false;
-                        botaoBuscarUBS.textContent =
-                            "📍 Buscar unidade mais próxima";
-                    }
+                    statusUBS.textContent =
+                        "Não foi possível buscar as unidades. Tente novamente.";
                 }
             },
-
-            function (erro) {
-
-                if (erro.code === 1) {
-
-                    atualizarStatusUBS(
-                        "Permissão de localização negada. Autorize no navegador ou informe a UBS manualmente."
-                    );
-
-                } else if (erro.code === 2) {
-
-                    atualizarStatusUBS(
-                        "Não foi possível identificar sua localização."
-                    );
-
-                } else if (erro.code === 3) {
-
-                    atualizarStatusUBS(
-                        "Tempo esgotado. Tente novamente."
-                    );
-
-                } else {
-
-                    atualizarStatusUBS(
-                        "Erro ao acessar a localização."
-                    );
-                }
-
-                if (botaoBuscarUBS) {
-                    botaoBuscarUBS.disabled = false;
-                    botaoBuscarUBS.textContent =
-                        "📍 Buscar unidade mais próxima";
-                }
-            },
-
-            {
-                enableHighAccuracy: true,
-                timeout: 15000,
-                maximumAge: 0
+            function () {
+                statusUBS.textContent =
+                    "Não foi possível acessar sua localização. Verifique a permissão do navegador.";
             }
         );
     }
@@ -591,55 +349,79 @@ document.addEventListener("DOMContentLoaded", function () {
         botaoBuscarUBS.addEventListener("click", buscarUBS);
     }
 
-    if (campoUBS) {
-        buscarUBS();
-    }
-
-    // ARMAZENAMENTO DOS AGENDAMENTOS
+    // ==========================================
+    // ARMAZENAMENTO DE SOLICITAÇÕES
+    // ==========================================
 
     function obterAgendamentos() {
-
         try {
-
-            const dados = localStorage.getItem("agendamentosVacina");
-
-            if (!dados) {
-                return [];
-            }
-
-            const agendamentos = JSON.parse(dados);
-
-            return Array.isArray(agendamentos) ? agendamentos : [];
-
+            return JSON.parse(
+                localStorage.getItem("agendamentosVacina") || "[]"
+            );
         } catch (erro) {
-
-            console.error("Erro ao ler agendamentos:", erro);
             return [];
         }
     }
 
     function salvarAgendamentos(agendamentos) {
+        localStorage.setItem(
+            "agendamentosVacina",
+            JSON.stringify(agendamentos)
+        );
 
-        try {
-
-            localStorage.setItem(
-                "agendamentosVacina",
-                JSON.stringify(agendamentos)
-            );
-
-            return true;
-
-        } catch (erro) {
-
-            console.error("Erro ao salvar agendamento:", erro);
-            return false;
-        }
+        // Atualiza o calendário em outras abas.
+        window.dispatchEvent(new Event("agendamentosAtualizados"));
     }
 
-    // EXIBIR AGENDAMENTOS
+    // ==========================================
+    // INTEGRAÇÃO COM O CALENDÁRIO
+    // ==========================================
+
+    function sincronizarCalendario() {
+        const agendamentos = obterAgendamentos();
+
+        let compromissos = [];
+
+        try {
+            compromissos = JSON.parse(
+                localStorage.getItem("compromissosSaude") || "[]"
+            );
+        } catch (erro) {
+            compromissos = [];
+        }
+
+        // Remove do calendário as solicitações antigas de vacinação.
+        compromissos = compromissos.filter(function (compromisso) {
+            return compromisso.origem !== "agendamentoVacina";
+        });
+
+        // Recria os compromissos a partir das solicitações atuais.
+        agendamentos.forEach(function (agendamento) {
+            compromissos.push({
+                id: agendamento.id,
+                tipo: "vacina",
+                nome: agendamento.vacina,
+                data: agendamento.data,
+                horario: "",
+                local: agendamento.unidade,
+                status: "solicitada",
+                origem: "agendamentoVacina"
+            });
+        });
+
+        localStorage.setItem(
+            "compromissosSaude",
+            JSON.stringify(compromissos)
+        );
+
+        window.dispatchEvent(new Event("compromissosAtualizados"));
+    }
+
+    // ==========================================
+    // EXIBIR SOLICITAÇÕES
+    // ==========================================
 
     function mostrarAgendamentos() {
-
         if (!listaAgendamentos) return;
 
         const agendamentos = obterAgendamentos();
@@ -647,80 +429,84 @@ document.addEventListener("DOMContentLoaded", function () {
         listaAgendamentos.innerHTML = "";
 
         if (agendamentos.length === 0) {
-            listaAgendamentos.textContent =
-                "Nenhuma solicitação registrada.";
+            const mensagem = document.createElement("p");
+
+            mensagem.textContent = "Nenhuma solicitação de vacinação registrada.";
+
+            listaAgendamentos.appendChild(mensagem);
+            sincronizarCalendario();
             return;
         }
 
-        agendamentos.forEach(function (agendamento, indice) {
+        agendamentos.forEach(function (agendamento) {
+            const cartao = document.createElement("div");
+            cartao.className = "cartao-agendamento";
 
-            const card = document.createElement("div");
-            card.className = "agendamento-card";
+            const titulo = document.createElement("h3");
+            titulo.textContent = agendamento.vacina;
 
-            const nome = document.createElement("strong");
-            nome.textContent = agendamento.nome;
+            const paciente = document.createElement("p");
+            paciente.textContent = `Paciente: ${agendamento.nome}`;
 
-            const informacoes = document.createElement("p");
+            const data = document.createElement("p");
+            data.textContent = `Data solicitada: ${formatarData(agendamento.data)}`;
 
-            const dataFormatada = new Date(
-                agendamento.data + "T00:00:00"
-            ).toLocaleDateString("pt-BR");
-
-            informacoes.textContent =
-                `Vacina: ${agendamento.vacina} | Data desejada: ${dataFormatada} | Unidade: ${agendamento.unidade}`;
+            const unidade = document.createElement("p");
+            unidade.textContent = `Unidade: ${agendamento.unidade}`;
 
             const status = document.createElement("p");
             status.textContent =
-                "Status: solicitação registrada neste navegador. A vaga ainda precisa ser confirmada pela UBS.";
+                "Status: Solicitação registrada — aguardando confirmação da UBS.";
 
-            const excluir = document.createElement("button");
-            excluir.className = "botao-excluir";
-            excluir.type = "button";
-            excluir.textContent = "Excluir solicitação";
+            status.className = "status-solicitada";
 
-            excluir.addEventListener("click", function () {
+            const botaoExcluir = document.createElement("button");
+            botaoExcluir.textContent = "Cancelar solicitação";
+            botaoExcluir.type = "button";
 
-                const atualizados = obterAgendamentos();
+            botaoExcluir.addEventListener("click", function () {
+                const atualizados = obterAgendamentos().filter(function (item) {
+                    return item.id !== agendamento.id;
+                });
 
-                atualizados.splice(indice, 1);
-
-                if (salvarAgendamentos(atualizados)) {
-                    mostrarAgendamentos();
-                }
+                salvarAgendamentos(atualizados);
+                mostrarAgendamentos();
             });
 
-            card.appendChild(nome);
-            card.appendChild(informacoes);
-            card.appendChild(status);
-            card.appendChild(excluir);
+            cartao.appendChild(titulo);
+            cartao.appendChild(paciente);
+            cartao.appendChild(data);
+            cartao.appendChild(unidade);
+            cartao.appendChild(status);
+            cartao.appendChild(botaoExcluir);
 
-            listaAgendamentos.appendChild(card);
+            listaAgendamentos.appendChild(cartao);
         });
+
+        sincronizarCalendario();
     }
 
-    // FORMULÁRIO DE AGENDAMENTO
+    // ==========================================
+    // REGISTRAR SOLICITAÇÃO
+    // ==========================================
 
     if (formulario) {
-
         formulario.addEventListener("submit", function (evento) {
-
             evento.preventDefault();
 
-            const campoNome = document.getElementById("nome-paciente");
-            const campoVacina = document.getElementById("vacina-agendamento");
+            const nomePaciente =
+                document.getElementById("nome-paciente")?.value.trim();
 
-            const nome = campoNome?.value.trim() || "";
-            const vacina = campoVacina?.value || "";
-            const data = dataAgendamento?.value || "";
-            const unidade = campoUBS?.value.trim() || "";
+            const vacina =
+                document.getElementById("vacina-agendamento")?.value.trim();
 
-            if (!nome || !vacina || !data || !unidade) {
+            const data = dataAgendamento?.value;
 
-                if (mensagemAgendamento) {
-                    mensagemAgendamento.textContent =
-                        "Preencha todos os campos, incluindo a UBS de preferência.";
-                }
+            const unidade = campoUBS?.value.trim();
 
+            if (!nomePaciente || !vacina || !data || !unidade) {
+                mensagemAgendamento.textContent =
+                    "Preencha todos os campos antes de continuar.";
                 return;
             }
 
@@ -730,45 +516,41 @@ document.addEventListener("DOMContentLoaded", function () {
                 Number.isNaN(dataEscolhida.getTime()) ||
                 dataEscolhida < hoje
             ) {
-
                 mensagemAgendamento.textContent =
                     "Escolha uma data válida, a partir de hoje.";
-
                 return;
             }
 
             const agendamentos = obterAgendamentos();
 
-            agendamentos.push({
-                nome: nome,
+            const novoAgendamento = {
+                id: Date.now(),
+                nome: nomePaciente,
                 vacina: vacina,
                 data: data,
                 unidade: unidade,
+                status: "solicitada",
                 criadoEm: new Date().toISOString()
-            });
+            };
 
-            if (!salvarAgendamentos(agendamentos)) {
+            agendamentos.push(novoAgendamento);
 
-                mensagemAgendamento.textContent =
-                    "Não foi possível salvar a solicitação neste navegador.";
+            salvarAgendamentos(agendamentos);
 
-                return;
-            }
+            sincronizarCalendario();
 
             mensagemAgendamento.textContent =
-                "Solicitação registrada! Isso não confirma uma vaga. Entre em contato com a UBS para confirmar o atendimento.";
+                "Solicitação registrada! A vaga ainda precisa ser confirmada pela UBS.";
 
             formulario.reset();
-
-            if (dataAgendamento) {
-                dataAgendamento.min = dataLocalISO(hoje);
-            }
 
             mostrarAgendamentos();
         });
     }
 
+    // ==========================================
     // INICIALIZAÇÃO
+    // ==========================================
 
     mostrarCampanhas();
     mostrarAgendamentos();
