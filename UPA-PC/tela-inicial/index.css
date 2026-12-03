@@ -1,16 +1,37 @@
 
-/* CONFIGURAÇÕES GERAIS */
+/* ==========================================================
+   CONFIGURAÇÕES GERAIS
+========================================================== */
+
+:root {
+    --azul-escuro: #071936;
+    --azul: #0056D2;
+    --azul-hover: #064bb0;
+    --azul-claro: #eaf2ff;
+    --fundo: #f1f5fa;
+    --branco: #ffffff;
+    --texto: #26364a;
+    --cinza: #778397;
+    --borda: #e0e7f0;
+    --verde: #16865b;
+    --sombra: 0 4px 15px rgba(7, 25, 54, 0.05);
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #eef2f7;
-    font-family: Arial, sans-serif;
-    color: #071936;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
 }
 
 /* ==========================================================
@@ -25,7 +46,7 @@ body {
     height: 100vh;
     padding: 28px 20px;
     background: linear-gradient(180deg, #071936 0%, #0a2854 100%);
-    z-index: 10;
+    z-index: 100;
     display: flex;
     flex-direction: column;
     box-shadow: 4px 0 18px rgba(7, 25, 54, 0.10);
@@ -48,8 +69,8 @@ body {
     height: 43px;
     flex-shrink: 0;
     border-radius: 12px;
-    background: #ffffff;
-    color: #0056D2;
+    background: white;
+    color: var(--azul);
     font-size: 30px;
     font-weight: bold;
 }
@@ -90,6 +111,10 @@ body {
     gap: 7px;
 }
 
+.barra-menu a {
+    text-decoration: none;
+}
+
 .barra-botao {
     display: flex;
     align-items: center;
@@ -100,12 +125,11 @@ body {
     border-radius: 9px;
     background: transparent;
     color: #c6d3e6;
-    font-family: inherit;
     font-size: 13px;
     font-weight: 500;
     text-align: left;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.25s ease;
 }
 
 .barra-botao:hover {
@@ -124,58 +148,25 @@ body {
     align-items: center;
     justify-content: center;
     width: 25px;
+    flex-shrink: 0;
     font-size: 20px;
-}
-
-.barra-titulo-ia {
-    margin-top: 38px;
-}
-.barra-menu a {
-    text-decoration: none;
 }
 
 .barra-menu a:visited {
     color: #c3d3e5;
 }
 
-.barra-menu a.ativo {
-    color: #ffffff;
-}
-
-.barra-menu a.botao-ia {
-    color: #ffffff;
-}
-
+.barra-menu a.ativo,
 .barra-menu a:hover {
-    color: #ffffff;
+    color: white;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-:root {
-    --azul-escuro: #071936;
-    --azul: #1261a0;
-    --azul-claro: #eaf4fc;
-    --fundo: #f4f7fb;
-    --branco: #ffffff;
-    --texto: #26364a;
-    --cinza: #718096;
-    --borda: #e1e8f0;
-    --verde: #16865b;
-}
-
-body {
-    background: var(--fundo);
-    color: var(--texto);
+.barra-titulo-ia {
+    margin-top: 38px;
 }
 
 /* ==========================================================
-   BOTÃO CONSULTAR IA
+   BOTÃO CONSULTAR IA - BARRA LATERAL
 ========================================================== */
 
 .botao-ia {
@@ -227,7 +218,9 @@ body {
     color: #d6e7ff;
 }
 
-/* RODAPÉ */
+/* ==========================================================
+   RODAPÉ DA BARRA LATERAL
+========================================================== */
 
 .barra-rodape {
     display: flex;
@@ -264,75 +257,24 @@ body {
 }
 
 /* ==========================================================
-   BOTÃO CONSULTAR IA
+   CABEÇALHO
 ========================================================== */
 
-.botao-ia {
-    margin-top: 12px;
-    background: linear-gradient(110deg, #0865dc, #3288f5);
-    color: white !important;
-    border: none;
-    box-shadow: 0 5px 16px rgba(0, 86, 210, 0.25);
-}
-
-.botao-ia:hover {
-    background: linear-gradient(110deg, #0756bd, #2677df);
-    color: white !important;
-    transform: translateY(-2px);
-    box-shadow: 0 7px 20px rgba(0, 86, 210, 0.35);
-}
-
-.ia-icone {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.18);
-    font-size: 19px;
-}
-
-.botao-ia strong,
-.botao-ia small {
-    display: block;
-}
-
-.botao-ia strong {
-    font-size: 13px;
-}
-
-.botao-ia small {
-    margin-top: 3px;
-    font-size: 10px;
-    font-weight: normal;
-    color: #d6e7ff;
-}
-
-.ia-seta {
-    margin-left: auto;
-    font-size: 23px;
-    color: #d6e7ff;
-}
-/* =================================
-   CABEÇALHO
-================================= */
-
 header {
-    margin-left: 230px;
+    margin-left: 250px;
+    width: calc(100% - 250px);
     min-height: 115px;
-    background-color: white;
-    padding: 20px 35px;
+    background: white;
+    padding: 22px 35px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    border-bottom: 1px solid #e0e6ef;
+    border-bottom: 1px solid var(--borda);
 }
 
 #header-subtitulo {
-    color: #0056D2;
+    color: var(--azul);
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -341,13 +283,14 @@ header {
 
 #header-boas-vindas h1 {
     font-size: 25px;
-    color: #071936;
+    color: var(--azul-escuro);
 }
 
 #header-boas-vindas p:last-child {
-    color: #778397;
+    color: var(--cinza);
     margin-top: 6px;
     font-size: 13px;
+    line-height: 1.5;
 }
 
 #header-usuario {
@@ -363,20 +306,20 @@ header {
 
 #header-identificacao h4 {
     font-size: 12px;
-    color: #778397;
+    color: var(--cinza);
     margin-bottom: 4px;
 }
 
 #header-CPF {
     width: 155px;
-    padding: 7px;
-    border: 1px solid #dce3ed;
-    border-radius: 6px;
+    padding: 8px;
+    border: 1px solid var(--borda);
+    border-radius: 7px;
     outline: none;
 }
 
 #header-CPF:focus {
-    border-color: #0056D2;
+    border-color: var(--azul);
 }
 
 #header-usuario img {
@@ -387,27 +330,33 @@ header {
     border: 2px solid #dce8fa;
 }
 
-/* =================================
+/* ==========================================================
    CONTEÚDO PRINCIPAL
-================================= */
+========================================================== */
 
 main {
-    margin-left: 230px;
-    padding: 30px 35px;
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: calc(100vh - 115px);
+    padding: 35px;
 }
 
-/* APRESENTAÇÃO */
+/* ==========================================================
+   PAINEL DE APRESENTAÇÃO
+========================================================== */
 
 #painel-apresentacao {
+    width: 100%;
     background: linear-gradient(120deg, #071936, #0056D2);
     color: white;
-    padding: 32px;
+    padding: 35px;
     border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 25px;
     min-height: 190px;
-    box-shadow: 0 5px 15px rgba(7,25,54,0.15);
+    box-shadow: 0 5px 18px rgba(7,25,54,0.13);
 }
 
 #painel-tag {
@@ -425,13 +374,14 @@ main {
 #painel-apresentacao p {
     color: #dce8fa;
     font-size: 14px;
-    line-height: 1.6;
-    max-width: 500px;
+    line-height: 1.7;
+    max-width: 550px;
 }
 
 #painel-icone {
     width: 105px;
     height: 105px;
+    flex-shrink: 0;
     border-radius: 22px;
     background: rgba(255,255,255,0.13);
     border: 1px solid rgba(255,255,255,0.25);
@@ -450,90 +400,74 @@ main {
     font-size: 12px;
 }
 
-/* =================================
+/* ==========================================================
    CENTRAL DE SERVIÇOS
-================================= */
+========================================================== */
 
 #servicos {
     margin-top: 35px;
+    width: 100%;
 }
 
 #servicos-titulo {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    gap: 15px;
+    margin-bottom: 22px;
 }
 
 #servicos-titulo h2 {
     font-size: 22px;
     margin-bottom: 6px;
+    color: var(--azul-escuro);
 }
 
 #servicos-titulo p {
     font-size: 13px;
-    color: #7a879a;
+    color: var(--cinza);
 }
 
 #servicos-status {
-    color: #16834c;
+    color: var(--verde);
     font-size: 12px;
     font-weight: bold;
 }
 
-/* GRID DOS SERVIÇOS */
-
-#servicos-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 17px;
-}
-
-/* CARDS */
-
+/* ==========================================================
+   GRID DOS SERVIÇOS
+========================================================== */
 
 #servicos-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     width: 100%;
-    box-sizing: border-box;
 }
 
 .card-servico {
     position: relative;
     width: 100%;
     min-width: 0;
-    min-height: 175px;
-    box-sizing: border-box;
-
-    background-color: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
-
-    padding: 20px;
-
+    min-height: 180px;
+    padding: 23px;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-
     text-align: left;
-    font-family: inherit;
-
     cursor: pointer;
-
-    transition: transform 0.25s ease,
-                border-color 0.25s ease,
-                box-shadow 0.25s ease;
-
-    box-shadow: 0 3px 10px rgba(7, 25, 54, 0.04);
+    box-shadow: var(--sombra);
+    transition: 0.25s ease;
 }
 
 .card-servico:hover {
     transform: translateY(-5px);
-    border-color: #0056D2;
-    box-shadow: 0 8px 20px rgba(0, 86, 210, 0.12);
+    border-color: var(--azul);
+    box-shadow: 0 9px 22px rgba(0, 86, 210, 0.12);
 }
 
 .card-servico:focus-visible {
@@ -545,41 +479,35 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    width: 43px;
-    height: 43px;
+    width: 45px;
+    height: 45px;
     flex-shrink: 0;
-
-    border-radius: 10px;
-    background-color: #EAF2FF;
-
-    font-size: 22px;
-    margin-bottom: 15px;
+    border-radius: 11px;
+    background: var(--azul-claro);
+    font-size: 23px;
+    margin-bottom: 17px;
 }
 
 .card-servico strong {
-    color: #071936;
-    font-size: 14px;
+    color: var(--azul-escuro);
+    font-size: 15px;
     font-weight: 700;
-
-    margin-bottom: 7px;
+    margin-bottom: 8px;
     line-height: 1.4;
 }
 
 .card-servico small {
-    color: #8490A1;
-    font-size: 11px;
-    line-height: 1.5;
+    color: var(--cinza);
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .card-seta {
     position: absolute;
-    right: 17px;
-    top: 20px;
-
-    color: #0056D2;
-    font-size: 19px;
-
+    right: 19px;
+    top: 22px;
+    color: var(--azul);
+    font-size: 20px;
     transition: transform 0.2s ease;
 }
 
@@ -587,198 +515,352 @@ main {
     transform: translateX(4px);
 }
 
-/* TABLETS */
+/* ==========================================================
+   PAINEL DE INTELIGÊNCIA ARTIFICIAL
+========================================================== */
 
-@media (max-width: 900px) {
+#painel-ia {
+    width: 100%;
+    grid-column: 1 / -1;
+    flex: 1 1 100%;
+    margin-top: 35px;
+    padding: 27px;
+    background: white;
+    border: 1px solid #dce7f5;
+    border-left: 5px solid var(--azul);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-shadow: var(--sombra);
+}
+
+#ia-icone {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #071936, #0056D2);
+    color: white;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#ia-texto {
+    flex: 1;
+}
+
+#ia-texto h2 {
+    font-size: 18px;
+    color: var(--azul-escuro);
+    margin-bottom: 8px;
+}
+
+#ia-texto p {
+    font-size: 13px;
+    color: var(--cinza);
+    line-height: 1.7;
+}
+
+#ia-status {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--azul);
+    background: var(--azul-claro);
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ==========================================================
+   INFORMAÇÕES IMPORTANTES
+========================================================== */
+
+#informacoes {
+    width: 100%;
+    grid-column: 1 / -1;
+    flex: 1 1 100%;
+    margin-top: 35px;
+}
+
+#informacoes h2 {
+    font-size: 22px;
+    color: var(--azul-escuro);
+    margin-bottom: 20px;
+}
+
+#informacoes-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.info-card {
+    min-width: 0;
+    min-height: 175px;
+    padding: 23px;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    box-shadow: var(--sombra);
+    transition: 0.25s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    border-color: #b7ccef;
+    box-shadow: 0 8px 20px rgba(7,25,54,0.08);
+}
+
+.info-card span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    background: var(--azul-claro);
+    border-radius: 11px;
+    font-size: 23px;
+}
+
+.info-card h3 {
+    font-size: 15px;
+    color: var(--azul-escuro);
+    margin: 15px 0 9px;
+    line-height: 1.4;
+}
+
+.info-card p {
+    font-size: 12px;
+    color: var(--cinza);
+    line-height: 1.7;
+}
+
+/* ==========================================================
+   RODAPÉ
+========================================================== */
+
+footer {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 21px 35px;
+    background: white;
+    border-top: 1px solid var(--borda);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: #8490a1;
+    font-size: 11px;
+}
+
+footer span {
+    color: var(--azul);
+}
+
+/* ==========================================================
+   RESPONSIVIDADE - NOTEBOOKS
+========================================================== */
+
+@media (max-width: 1100px) {
+
+    main {
+        padding: 25px;
+    }
+
     #servicos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    #informacoes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
 
-/* CELULARES */
+/* ==========================================================
+   RESPONSIVIDADE - TABLETS
+========================================================== */
 
-@media (max-width: 550px) {
+@media (max-width: 800px) {
+
+    #barra-lateral {
+        width: 210px;
+        padding: 23px 14px;
+    }
+
+    header,
+    main,
+    footer {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    main {
+        padding: 22px 18px;
+    }
+
+    #header-boas-vindas h1 {
+        font-size: 21px;
+    }
+
+    #painel-apresentacao {
+        padding: 25px;
+    }
+
+    #painel-apresentacao h2 {
+        font-size: 24px;
+    }
+
+    #informacoes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVIDADE - CELULARES
+========================================================== */
+
+@media (max-width: 600px) {
+
+    #barra-lateral {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .barra-topo {
+        margin-bottom: 18px;
+    }
+
+    .barra-divisor {
+        margin-bottom: 15px;
+    }
+
+    .barra-menu {
+        gap: 5px;
+    }
+
+    .barra-titulo-ia {
+        margin-top: 15px;
+    }
+
+    .barra-rodape {
+        margin-top: 20px;
+    }
+
+    header,
+    main,
+    footer {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    header {
+        min-height: auto;
+        padding: 22px 18px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #header-boas-vindas h1 {
+        font-size: 22px;
+    }
+
+    main {
+        padding: 22px 16px;
+    }
+
+    #painel-apresentacao {
+        padding: 23px;
+        min-height: auto;
+    }
+
+    #painel-apresentacao h2 {
+        font-size: 21px;
+    }
+
+    #painel-apresentacao p {
+        font-size: 12px;
+    }
+
+    #painel-icone {
+        width: 65px;
+        height: 65px;
+    }
+
+    #painel-icone span {
+        font-size: 27px;
+    }
+
     #servicos-grid {
         grid-template-columns: 1fr;
         gap: 14px;
     }
 
     .card-servico {
-        min-height: 150px;
-    }
-}
-
-
-/* =================================
-   PAINEL DE INTELIGÊNCIA ARTIFICIAL
-================================= */
-
-#painel-ia {
-    margin-top: 30px;
-    background-color: white;
-    border: 1px solid #dce7f5;
-    border-left: 5px solid #0056D2;
-    border-radius: 12px;
-    padding: 23px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    box-shadow: 0 3px 10px rgba(7,25,54,0.04);
-}
-
-#ia-icone {
-    width: 50px;
-    height: 50px;
-    flex-shrink: 0;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #071936, #0056D2);
-    color: white;
-    font-size: 27px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#ia-texto h2 {
-    font-size: 17px;
-    margin-bottom: 7px;
-}
-
-#ia-texto p {
-    font-size: 13px;
-    color: #778397;
-    line-height: 1.6;
-}
-
-#ia-status {
-    margin-left: auto;
-    flex-shrink: 0;
-    color: #0056D2;
-    background-color: #eaf2ff;
-    padding: 9px 13px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: bold;
-}
-
-/* =================================
-   INFORMAÇÕES IMPORTANTES
-================================= */
-
-#informacoes {
-    margin-top: 35px;
-}
-
-#informacoes h2 {
-    font-size: 21px;
-    margin-bottom: 18px;
-}
-
-#informacoes-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 17px;
-}
-
-.info-card {
-    background-color: white;
-    border: 1px solid #e2e8f0;
-    padding: 20px;
-    border-radius: 11px;
-    box-shadow: 0 3px 10px rgba(7,25,54,0.04);
-}
-
-.info-card span {
-    font-size: 25px;
-}
-
-.info-card h3 {
-    font-size: 15px;
-    margin: 12px 0 7px;
-}
-
-.info-card p {
-    font-size: 12px;
-    color: #8490a1;
-    line-height: 1.6;
-}
-
-/* =================================
-   RODAPÉ
-================================= */
-
-footer {
-    margin-left: 230px;
-    padding: 20px 35px;
-    background-color: white;
-    border-top: 1px solid #e0e6ef;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    color: #8490a1;
-    font-size: 11px;
-}
-
-footer span {
-    color: #0056D2;
-}
-
-/* =================================
-   RESPONSIVIDADE
-================================= */
-
-@media (max-width: 1100px) {
-
-    #servicos-grid {
-        grid-template-columns: repeat(2, 1fr);
+        min-height: 155px;
     }
 
-}
-
-@media (max-width: 700px) {
-
-    header {
-        padding: 18px;
-        align-items: flex-start;
-        flex-direction: column;
+    #painel-ia {
+        padding: 20px;
+        flex-wrap: wrap;
     }
 
-    main {
-        padding: 20px 15px;
-    }
-
-    #painel-apresentacao {
-        padding: 22px;
-    }
-
-    #painel-apresentacao h2 {
-        font-size: 22px;
-    }
-
-    #painel-icone {
-        width: 70px;
-        height: 70px;
-        flex-shrink: 0;
-    }
-
-    #painel-icone span {
-        font-size: 30px;
-    }
-
-    #servicos-grid {
-        grid-template-columns: 1fr;
+    #ia-status {
+        margin-left: 0;
     }
 
     #informacoes-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
     }
 
-    #ia-status {
-        display: none;
+    .info-card {
+        min-height: auto;
     }
 
     footer {
+        padding: 20px;
         flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVIDADE - TELAS MUITO PEQUENAS
+========================================================== */
+
+@media (max-width: 380px) {
+
+    #painel-apresentacao {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #painel-icone {
+        display: none;
+    }
+
+    #servicos-titulo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #header-usuario {
+        flex-wrap: wrap;
     }
 
 }

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente de Saúde | SUS Inteligente</title>
+    <link rel="stylesheet" href="conversa-ia.css">
+    <script src="conversa-ia.js" defer></script>
+</head>
+<body>
+
+    <aside id="barra-lateral">
+
+        <div class="barra-topo">
+            <div id="logo">✚</div>
+
+            <div>
+                <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+                <p class="barra-subtitulo">Saúde conectada</p>
+            </div>
+        </div>
+
+        <div class="barra-divisor"></div>
+
+        <p class="barra-titulo">MENU PRINCIPAL</p>
+
+        <nav class="barra-menu" aria-label="Menu principal">
+
+            <a href="../tela-inicial/index.html" class="barra-botao">
+                <span class="barra-icone">🏠</span>
+                <span>Início</span>
+            </a>
+
+            <a href="../agendar-consultas/Agendar-Consultas.html" class="barra-botao">
+                <span class="barra-icone">📝</span>
+                <span>Agendar Consultas</span>
+            </a>
+
+            <a href="../Pronto-Socorro/Pronto-Socorro.html" class="barra-botao">
+                <span class="barra-icone">🆘</span>
+                <span>Pronto-Socorro</span>
+            </a>
+
+            <a href="../vacinação/vacinacao.htm" class="barra-botao">
+                <span class="barra-icone">💉</span>
+                <span>Vacinação</span>
+            </a>
+
+            <a href="../medicamentos/medicamentos.htm" class="barra-botao">
+                <span class="barra-icone">💊</span>
+                <span>Medicamento</span>
+            </a>
+
+            <a href="../proximos-compromissos/proximos-compromissos.html" class="barra-botao">
+                <span class="barra-icone">🗓️</span>
+                <span>Próximos compromissos</span>
+            </a>
+
+            <a href="../Conversa-com-IA/conversa-IA.htm" class="barra-botao botao-ia" aria-current="page">
+                <span class="ia-icone">✦</span>
+
+                <span>
+                    <strong>Conversa com IA</strong>
+                    <small>Assistente inteligente</small>
+                </span>
+
+                <span class="ia-seta"></span>
+            </a>
+
+        </nav>
+
+        <div class="barra-rodape">
+
+            <div class="rodape-status"></div>
+
+            <div>
+                <strong>Sistema ativo</strong>
+                <small>Assistente SUS Inteligente</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="conteudo-principal">
+
+        <header class="cabecalho">
+            <div>
+                <p class="caminho">Início / Assistente virtual</p>
+                <h1>Assistente de Saúde</h1>
+                <p class="subtitulo">Conte o que está sentindo e receba orientações iniciais.</p>
+            </div>
+
+            <button id="botao-limpar" class="botao-limpar" type="button">
+                ↻ Nova conversa
+            </button>
+        </header>
+
+        <section class="aviso-seguranca">
+            <span class="aviso-icone">ⓘ</span>
+            <div>
+                <strong>Importante</strong>
+                <p>Este assistente oferece orientações iniciais e não realiza diagnósticos. Em caso de sintomas graves, procure atendimento imediatamente.</p>
+            </div>
+        </section>
+
+        <section class="area-chat">
+
+            <div class="chat-cabecalho">
+                <div class="ia-avatar">✦</div>
+
+                <div class="informacoes-ia">
+                    <h2>Assistente SUS</h2>
+                    <p><span class="status-online"></span> Assistente demonstrativo</p>
+                </div>
+            </div>
+
+            <!-- A saudação inicial é inserida pelo conversa-ia.js -->
+            <div id="mensagens" class="mensagens" role="log" aria-live="polite"></div>
+
+            <div class="sugestoes" id="sugestoes">
+                <p>Escolha uma opção ou escreva o que está sentindo:</p>
+
+                <div class="botoes-sugestoes">
+                    <button type="button" class="sugestao" data-pergunta="Estou com dor de cabeça.">
+                        🤕 Dor de cabeça
+                    </button>
+
+                    <button type="button" class="sugestao" data-pergunta="Estou com febre.">
+                        🌡️ Febre
+                    </button>
+
+                    <button type="button" class="sugestao" data-pergunta="Estou com dor no estômago.">
+                        🤢 Dor no estômago
+                    </button>
+
+                    <button type="button" class="sugestao" data-pergunta="Estou com tosse.">
+                        😷 Tosse
+                    </button>
+
+                    <button type="button" class="sugestao" data-pergunta="Estou sentindo tontura.">
+                        😵 Tontura
+                    </button>
+                </div>
+            </div>
+
+            <form id="form-chat" class="area-envio">
+
+                <textarea
+                    id="campo-mensagem"
+                    placeholder="Descreva o que você está sentindo..."
+                    rows="1"
+                    maxlength="1500"
+                    aria-label="Descreva o que você está sentindo"
+                    required
+                ></textarea>
+
+                <button type="submit" id="botao-enviar" aria-label="Enviar mensagem">
+                    ➤
+                </button>
+
+            </form>
+
+            <p class="aviso-chat">
+                Não informe senhas, documentos ou dados pessoais desnecessários.
+                Em emergências, ligue 192.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

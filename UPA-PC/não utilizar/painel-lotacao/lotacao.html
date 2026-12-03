@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lotação das UPAs | SUS Inteligente</title>
+
+    <link rel="stylesheet" href="lotacao.css">
+    <script src="lotacao.js" defer></script>
+</head>
+
+<body>
+
+    <aside id="barra-lateral">
+
+        <div class="barra-topo">
+            <div id="logo">✚</div>
+
+            <div>
+                <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+                <p class="barra-subtitulo">Saúde conectada</p>
+            </div>
+        </div>
+
+        <div class="barra-divisor"></div>
+
+        <p class="barra-titulo">MENU PRINCIPAL</p>
+
+        <nav class="barra-menu" aria-label="Menu principal">
+
+            <a href="../tela-inicial/index.html" class="barra-botao">
+                <span class="barra-icone">🏠</span>
+                <span>Início</span>
+            </a>
+
+            <a href="../agendar-consultas/Agendar-Consultas.html" class="barra-botao">
+                <span class="barra-icone">📝</span>
+                <span>Agendar Consultas</span>
+            </a>
+
+            <a href="../Pronto-Socorro/Pronto-Socorro.html" class="barra-botao">
+                <span class="barra-icone">🆘</span>
+                <span>Pronto-Socorro</span>
+            </a>
+
+            <a href="../vacinação/vacinacao.htm" class="barra-botao">
+                <span class="barra-icone">💉</span>
+                <span>Vacinação</span>
+            </a>
+
+            <a href="../medicamentos/medicamentos.htm" class="barra-botao">
+                <span class="barra-icone">💊</span>
+                <span>Medicamento</span>
+            </a>
+
+            <a href="../proximos-compromissos/proximos-compromissos.html" class="barra-botao">
+                <span class="barra-icone">🗓️</span>
+                <span>Próximos compromissos</span>
+            </a>
+
+            <a href="../Conversa-com-IA/conversa-IA.htm" class="barra-botao botao-ia" aria-current="page">
+                <span class="ia-icone">✦</span>
+
+                <span>
+                    <strong>Conversa com IA</strong>
+                    <small>Assistente inteligente</small>
+                </span>
+
+                <span class="ia-seta"></span>
+            </a>
+
+        </nav>
+
+        <div class="barra-rodape">
+
+            <div class="rodape-status"></div>
+
+            <div>
+                <strong>Sistema ativo</strong>
+                <small>Assistente SUS Inteligente</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main id="conteudo-principal">
+
+        <header id="cabecalho">
+            <div>
+                <span class="subtitulo">GERENCIAMENTO DE ATENDIMENTO</span>
+                <h1>Lotação das UPAs</h1>
+                <p>Consulte a quantidade de pessoas e estime o tempo de espera.</p>
+            </div>
+        </header>
+
+        <section id="campo-boas-vindas">
+
+            <div class="boas-vindas-icone">🏥</div>
+
+            <div>
+                <h2>Consulte a lotação das unidades</h2>
+                <p>
+                    Escolha uma UPA, informe a quantidade de pessoas aguardando
+                    e selecione a classificação da triagem.
+                </p>
+            </div>
+
+        </section>
+
+        <section id="selecao-upa">
+
+            <div class="titulo-secao">
+                <span class="numero-secao">01</span>
+
+                <div>
+                    <h2>Escolha a unidade</h2>
+                    <p>Selecione a UPA que deseja consultar.</p>
+                </div>
+            </div>
+
+            <div id="lista-upas">
+
+                <button type="button" class="card-upa" data-upa="sul">
+                    <span class="icone-upa">🏥</span>
+                    <strong>UPA Sul</strong>
+                    <span class="status-upa">Selecionar unidade</span>
+                </button>
+
+                <button type="button" class="card-upa" data-upa="leste">
+                    <span class="icone-upa">🏥</span>
+                    <strong>UPA Leste</strong>
+                    <span class="status-upa">Selecionar unidade</span>
+                </button>
+
+                <button type="button" class="card-upa" data-upa="norte">
+                    <span class="icone-upa">🏥</span>
+                    <strong>UPA Norte</strong>
+                    <span class="status-upa">Selecionar unidade</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="informacoes-upa">
+
+            <div class="titulo-secao">
+                <span class="numero-secao">02</span>
+
+                <div>
+                    <h2>Informações da unidade</h2>
+                    <p>Informe a quantidade de pessoas aguardando atendimento.</p>
+                </div>
+            </div>
+
+            <div class="card-formulario">
+
+                <div class="campo">
+                    <label for="upa-selecionada">UPA selecionada</label>
+                    <input
+                        type="text"
+                        id="upa-selecionada"
+                        value=""
+                        placeholder="Selecione uma UPA acima"
+                        readonly
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="quantidade-pessoas">Pessoas aguardando</label>
+
+                    <input
+                        type="number"
+                        id="quantidade-pessoas"
+                        min="0"
+                        step="1"
+                        placeholder="Ex: 20"
+                    >
+
+                    <small>Informe quantas pessoas estão na fila da unidade.</small>
+                </div>
+
+                <button type="button" id="botao-salvar-lotacao">
+                    Salvar quantidade
+                </button>
+
+                <p id="mensagem-lotacao"></p>
+
+            </div>
+
+        </section>
+
+        <section id="calcular-tempo-espera">
+
+            <div class="titulo-secao">
+                <span class="numero-secao">03</span>
+
+                <div>
+                    <h2>Calcular tempo de espera</h2>
+                    <p>Selecione a classificação recebida na triagem.</p>
+                </div>
+            </div>
+
+            <div class="card-formulario">
+
+                <div class="campo">
+                    <label for="classificacao-triagem">Classificação da triagem</label>
+
+                    <select id="classificacao-triagem">
+                        <option value="">Selecione a classificação</option>
+                        <option value="baixa">Baixa</option>
+                        <option value="moderada">Moderada</option>
+                        <option value="alta">Alta</option>
+                        <option value="urgente">Urgente</option>
+                    </select>
+                </div>
+
+                <button type="button" id="botao-calcular">
+                    Calcular tempo de espera
+                </button>
+
+                <div id="resultado-espera" class="resultado-espera">
+
+                    <div class="resultado-icone">⏱️</div>
+
+                    <span class="resultado-legenda">TEMPO ESTIMADO DE ESPERA</span>
+
+                    <h2 id="tempo-calculado">--</h2>
+
+                    <p id="detalhes-resultado">
+                        Selecione uma UPA e uma classificação para calcular.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="legenda-triagem">
+
+            <h2>Referência de classificação</h2>
+
+            <div class="item-legenda">
+                <span class="cor-legenda baixa"></span>
+                <div>
+                    <strong>Baixa</strong>
+                    <p>120 minutos (2 horas)</p>
+                </div>
+            </div>
+
+            <div class="item-legenda">
+                <span class="cor-legenda moderada"></span>
+                <div>
+                    <strong>Moderada</strong>
+                    <p>60 minutos (1 hora)</p>
+                </div>
+            </div>
+
+            <div class="item-legenda">
+                <span class="cor-legenda alta"></span>
+                <div>
+                    <strong>Alta</strong>
+                    <p>10 minutos</p>
+                </div>
+            </div>
+
+            <div class="item-legenda">
+                <span class="cor-legenda urgente"></span>
+                <div>
+                    <strong>Urgente</strong>
+                    <p>5 minutos</p>
+                </div>
+            </div>
+
+            <p class="aviso">
+                Os tempos exibidos são estimativas demonstrativas.
+                A classificação e a ordem de atendimento são determinadas
+                pela equipe de saúde. Em caso de agravamento, procure
+                imediatamente um profissional da unidade.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
