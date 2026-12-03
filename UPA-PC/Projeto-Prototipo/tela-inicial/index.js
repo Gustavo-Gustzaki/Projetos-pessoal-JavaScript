@@ -18,3 +18,7 @@ const mainButao5 = document.getElementById('main-button-5');
 mainButao5.addEventListener("click", () =>{
     window.location.href = "../todos-medicos/todos-medicos.html"
 })
+const mainButao6 = document.getElementById('main-button-6');
+mainButao6.addEventListener("click", () =>{
+    window.location.href = "../todas-triagens/todas-triagens.html"
+})
