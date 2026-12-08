@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (
             !Number.isInteger(idadeValor) ||
             idadeValor < 0 ||
-            idadeValor > 130
+            idadeValor > 120
         ) {
 
             alert("Digite uma idade válida.");

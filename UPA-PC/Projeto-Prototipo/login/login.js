@@ -4,11 +4,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let botaoCadastro = document.getElementById("butao-cadastro");
     let botaoGov = document.getElementById("entrar-gov");
 
-    if (!formulario) {
-        alert("Erro: formulário de login não encontrado!");
-        return;
-    }
-
     formulario.addEventListener("submit", function (event) {
 
         event.preventDefault();
